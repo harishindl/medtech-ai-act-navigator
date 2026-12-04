@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this tool in your work, please cite it as below."
+type: software
+title: "MedTech AI Act Navigator"
+version: 1.0.0
+date-released: 2026-12-04
+abstract: "Free, open-source browser tool that helps manufacturers of medical devices and IVDs determine whether AI in their device is high-risk under EU AI Act Article 6(1), based on the MDR/IVDR conformity route, shows the applicable dates after the Digital Omnibus (Regulation (EU) 2026/1744) and maps each AI Act obligation to existing MDR technical documentation. Runs entirely in the browser; English and German."
+authors:
+  - family-names: Thotli
+    given-names: Harish
+license: MIT
+repository-code: "https://github.com/harishindl/medtech-ai-act-navigator"
+url: "https://harishindl.github.io/medtech-ai-act-navigator/"
+keywords:
+  - "EU AI Act"
+  - "medical devices"
+  - "MDR"
+  - "IVDR"
+  - "high-risk AI"
+  - "Article 6"
+  - "regulatory compliance"
+  - "AI governance"

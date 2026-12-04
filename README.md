@@ -1,5 +1,7 @@
 # MedTech AI Act Navigator
 
+[![Release](https://img.shields.io/github/v/release/harishindl/medtech-ai-act-navigator)](https://github.com/harishindl/medtech-ai-act-navigator/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Live tool: https://harishindl.github.io/medtech-ai-act-navigator/** · **Deutsch: https://harishindl.github.io/medtech-ai-act-navigator/de/**
 
 AI in a medical device now sits under two regulations at once: the MDR or IVDR, and the EU AI Act. This page answers the questions most teams start with:
@@ -32,6 +34,12 @@ This is a structured reading of the law and guidance as of December 2026, not le
 - [Regulation (EU) 2026/1744 (Digital Omnibus on AI)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
 - MDCG 2025-6 / AIB 2025-1, Interplay between the MDR/IVDR and the AI Act (June 2025)
 - [Regulation (EU) 2017/745 (MDR)](https://eur-lex.europa.eu/eli/reg/2017/745/oj), Annex VIII
+
+## Method, sources and citation
+
+- **[METHOD.md](METHOD.md)** lists every rule the tool applies and the article or guidance it comes from, with the date the legal status was last checked.
+- **[CHANGELOG.md](CHANGELOG.md)** records what changed in each release.
+- To cite this tool, use the **"Cite this repository"** button on GitHub (from [CITATION.cff](CITATION.cff)).
 
 ## Author
 
