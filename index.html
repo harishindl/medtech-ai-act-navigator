@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTech AI Act Navigator — MDR/IVDR × EU AI Act</title>
+<meta name="description" content="Free, browser-only tool: find out whether your AI-enabled medical device is high-risk under the EU AI Act, which obligations apply, by when, and how they map onto your existing MDR/IVDR documentation.">
+<meta property="og:title" content="MedTech AI Act Navigator">
+<meta property="og:description" content="Is your medical AI high-risk under the EU AI Act? Classification, deadlines and an MDR-mapped checklist in two minutes. Runs in your browser, nothing uploaded.">
+<style>
+:root{
+  --paper:#f6f5f0; --card:#ffffff; --ink:#17171b; --muted:#5e5e68; --faint:#8a8a93;
+  --rule:#dad7cd; --rule-strong:#bdb9ad;
+  --accent:#0b5c56; --accent-soft:#e3efed; --accent-ink:#ffffff;
+  --warn:#9a4a08; --warn-soft:#f8ecdf; --bad:#9b1c1c; --bad-soft:#f7e4e2; --ok:#1d6b3a; --ok-soft:#e4f0e7;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Charter,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#141416; --card:#1c1c20; --ink:#ececec; --muted:#a9a9b2; --faint:#7d7d86;
+  --rule:#2f2f35; --rule-strong:#45454d;
+  --accent:#5fb8ad; --accent-soft:#1d3532; --accent-ink:#0d1d1b;
+  --warn:#e3a463; --warn-soft:#3a2a1a; --bad:#ef8a85; --bad-soft:#3b1f1e; --ok:#7cc896; --ok-soft:#1c3324;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--rule);padding:44px 0 30px}
+.kicker{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(34px,5vw,54px)/1.04 var(--serif);letter-spacing:-.015em;margin:14px 0 14px;max-width:16ch}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:12.5px/1.4 var(--mono);color:var(--faint)}
+.meta b{color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:44px;padding:36px 0 60px}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.q{border-top:1px solid var(--rule);padding:22px 0 24px}
+.q:first-child{border-top:0;padding-top:0}
+.q[hidden]{display:none}
+.qhead{display:flex;gap:14px;align-items:baseline}
+.qnum{font:600 12px/1 var(--mono);color:var(--faint);min-width:22px}
+.q h2{font:600 19px/1.3 var(--serif);margin:0}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0 36px;max-width:60ch}
+.opts{margin:14px 0 0 36px;display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;padding:10px 14px;border:1px solid var(--rule);background:var(--card);border-radius:6px;cursor:pointer;transition:border-color .12s}
+.opt:hover{border-color:var(--rule-strong)}
+.opt input{margin:3px 0 0;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.opt .t{font-weight:600;font-size:14.5px}
+.opt .d{display:block;color:var(--muted);font-size:13.5px;font-weight:400;margin-top:1px}
+.inline-note{margin:12px 0 0 36px;padding:10px 14px;background:var(--accent-soft);border-radius:6px;font-size:14px}
+.inline-note b{font-family:var(--mono);font-size:13px}
+aside{position:sticky;top:20px;align-self:start}
+@media (max-width:980px){aside{position:static}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.panel .ph{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.panel .ph span{font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.verdict{padding:20px 20px 6px}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:3px}
+.tag.high{background:var(--bad-soft);color:var(--bad)}
+.tag.mid{background:var(--warn-soft);color:var(--warn)}
+.tag.low{background:var(--ok-soft);color:var(--ok)}
+.tag.na{background:var(--rule);color:var(--muted)}
+.verdict h3{font:600 23px/1.2 var(--serif);margin:12px 0 8px}
+.verdict p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.why{margin:0;padding:0 20px 14px 38px;font-size:13.5px;color:var(--muted)}
+.why li{margin:3px 0}
+.deadline{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px;border-top:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 60%,var(--card))}
+.deadline .l{font-size:13px;color:var(--muted)}
+.deadline .v{font:600 20px/1 var(--serif)}
+.deadline .c{font:12px/1 var(--mono);color:var(--faint);margin-top:4px;text-align:right}
+.actions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--rule);flex-wrap:wrap}
+button{font:600 13px/1 var(--sans);padding:9px 12px;border-radius:5px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.empty{padding:26px 20px;color:var(--muted);font-size:14px}
+section.out{border-top:1px solid var(--rule);padding:40px 0}
+section.out h2{font:600 28px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+section.out .sub{color:var(--muted);margin:0 0 24px;max-width:70ch}
+/* timeline */
+.tl{position:relative;margin:30px 0 10px;padding-top:8px}
+.tl-track{position:relative;height:2px;background:var(--rule-strong);margin:0 6px}
+.tl-items{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:-7px}
+@media (max-width:760px){.tl-items{grid-template-columns:1fr 1fr}}
+.tl-item .dot{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--rule-strong)}
+.tl-item.past .dot{background:var(--rule-strong)}
+.tl-item.hit .dot{border-color:var(--accent);background:var(--accent)}
+.tl-item .date{font:600 12.5px/1.2 var(--mono);margin:12px 0 4px}
+.tl-item .what{font-size:13.5px;color:var(--muted)}
+.tl-item.hit .what{color:var(--ink)}
+.tl-item .st{font:11px/1 var(--mono);color:var(--faint);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+/* checklist */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:600 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule-strong)}
+td{padding:13px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.art{font:600 13px/1.4 var(--mono);white-space:nowrap}
+td .ttl{font-weight:600}
+td .sm{color:var(--muted);font-size:13.5px}
+td.chk{width:34px}
+td.chk input{accent-color:var(--accent);width:16px;height:16px}
+tr.done td{opacity:.55}
+.pill{display:inline-block;font:11px/1 var(--mono);padding:3px 6px;border:1px solid var(--rule-strong);border-radius:3px;color:var(--muted);margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.progress{font:12.5px var(--mono);color:var(--muted);margin:0 0 12px}
+footer{border-top:1px solid var(--rule);padding:28px 0 50px;color:var(--muted);font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+.src li{margin:4px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .q,.actions,aside .ph button,footer .noprint,.opts{display:none!important}
+  main{display:block;padding:0}
+  aside{position:static;margin-bottom:20px}
+  header.top{padding-top:0}
+  .panel,.tblwrap{border-color:#999}
+  #questions{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">MDR / IVDR &times; EU AI Act</div>
+    <h1>MedTech AI Act Navigator</h1>
+    <p class="lede">Answer a few questions about your AI-enabled product. See whether it is high-risk under the EU AI Act, which deadline applies, and how each obligation maps onto the MDR documentation you already have.</p>
+    <div class="meta">
+      <span>Law: <b>Reg. (EU) 2024/1689</b> as amended by <b>2026/1744</b></span>
+      <span>Guidance: <b>MDCG 2025-6 / AIB 2025-1</b></span>
+      <span>Reviewed: <b>4 Dec 2026</b></span>
+      <span>Runs in your browser — nothing is uploaded</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <div id="questions"></div>
+  <aside>
+    <div class="panel">
+      <div class="ph"><span>Assessment</span><button id="reset" title="Clear all answers">Reset</button></div>
+      <div id="result"><div class="empty">Start with question 1. The assessment updates as you answer.</div></div>
+    </div>
+  </aside>
+</main>
+
+<section class="out" id="timeline-sec">
+  <h2>Timeline</h2>
+  <p class="sub">When each part of the AI Act applies. The date that governs your product is highlighted once you have answered the questions.</p>
+  <div class="tl"><div class="tl-track"></div><div class="tl-items" id="tl"></div></div>
+</section>
+
+<section class="out" id="check-sec" hidden>
+  <h2>Your obligations, mapped to MDR</h2>
+  <p class="sub" id="check-sub"></p>
+  <p class="progress" id="progress"></p>
+  <div class="tblwrap"><table>
+    <thead><tr><th></th><th>AI Act</th><th>Obligation</th><th>Where it lives in your MDR file</th><th>What to add</th></tr></thead>
+    <tbody id="checklist"></tbody>
+  </table></div>
+</section>
+
+<footer>
+  <div class="cols">
+    <div>
+      <p><b>Not legal advice.</b> This tool encodes the classification logic of Article 6 of the AI Act and the MDCG 2025-6 / AIB 2025-1 guidance as of December 2026. Borderline cases (qualification as a medical device, safety-component status, Article 6(3) derogations) need a qualified regulatory review and, where relevant, your notified body.</p>
+      <ul class="src">
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Regulation (EU) 2024/1689 (AI Act)</a></li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener">Regulation (EU) 2026/1744 (Digital Omnibus on AI)</a></li>
+        <li><a href="https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en" rel="noopener">MDCG 2025-6 / AIB 2025-1: Interplay between MDR/IVDR and the AI Act</a></li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj" rel="noopener">Regulation (EU) 2017/745 (MDR), Annex VIII Rule 11</a></li>
+      </ul>
+    </div>
+    <div class="noprint">
+      <p>Built by <a href="https://www.linkedin.com/in/harishthotli">Harish Thotli</a>, project manager in MedTech regulated development.</p>
+      <p><a href="https://github.com/harishindl/medtech-ai-act-navigator">Source on GitHub</a> · MIT licence · Corrections welcome as issues.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- question model ---------- */
+const Q = [
+ {id:"ai", title:"Does the software learn from data or infer its outputs?",
+  hint:"The AI Act covers machine-based systems that infer from input how to generate outputs such as predictions, classifications or recommendations. Fixed rule-based logic written entirely by humans usually is not an AI system.",
+  opts:[["yes","Yes","Machine learning, deep learning, statistical models, LLMs, or other inference."],
+        ["no","No","Deterministic rules and formulas only."],
+        ["unsure","Not sure","Treat as yes for now and confirm with your engineering team."]]},
+ {id:"role", title:"What is the AI's role in relation to the medical device?",
+  hint:"Merely sitting inside a regulated product does not make software a safety component. It must fulfil a safety function, or its failure must endanger health or safety.",
+  show:a=>a.ai&&a.ai!=="no",
+  opts:[["device","It is itself a medical device","Software as a medical device (MDSW) or an IVD, e.g. a diagnostic image classifier."],
+        ["component","It is a safety component of a device","e.g. alarm logic, dose calculation, closed-loop control in an infusion pump or ventilator."],
+        ["feature","A device feature without a safety function","e.g. smart scheduling or UI personalisation inside a device."],
+        ["none","No medical purpose","Hospital administration, documentation, coding, staffing, general productivity."]]},
+ {id:"reg", title:"Which device regulation applies?",
+  show:a=>a.role==="device"||a.role==="component",
+  opts:[["mdr","MDR — Regulation (EU) 2017/745","Medical devices and medical device software."],
+        ["ivdr","IVDR — Regulation (EU) 2017/746","In vitro diagnostic devices, including diagnostic software."]]},
+ {id:"cls", title:"What is the device's risk class?",
+  hint:"Use the class of the device the AI belongs to. If the software is the device and you have not classified it yet, choose “Help me classify”.",
+  show:a=>(a.role==="device"||a.role==="component")&&a.reg==="mdr",
+  opts:[["I","Class I","Non-sterile, no measuring function, not reusable surgical. Self-certified."],
+        ["Ix","Class I sterile, measuring or reusable surgical (Is / Im / Ir)","Notified body involved for those aspects."],
+        ["IIa","Class IIa",""],["IIb","Class IIb",""],["III","Class III",""],
+        ["inhouse","In-house device (MDR Art. 5(5))","Manufactured and used only within one health institution."],
+        ["r11","Help me classify (MDR Rule 11)","Answer three short questions below."]]},
+ {id:"r11a", title:"Rule 11 — Does the software provide information used to take decisions for diagnosis or therapy?",
+  show:a=>a.cls==="r11"&&a.reg==="mdr"&&(a.role==="device"||a.role==="component"),
+  opts:[["yes","Yes","e.g. detects findings, scores risk, recommends treatment or dose."],
+        ["no","No",""]]},
+ {id:"r11b", title:"Rule 11 — If that information were wrong, what is the worst plausible impact?",
+  show:a=>a.cls==="r11"&&a.r11a==="yes",
+  opts:[["III","Death or irreversible deterioration of health",""],
+        ["IIb","Serious deterioration of health, or a surgical intervention",""],
+        ["IIa","Anything less severe",""]]},
+ {id:"r11c", title:"Rule 11 — Does the software monitor physiological processes?",
+  show:a=>a.cls==="r11"&&a.r11a==="no",
+  opts:[["vital","Yes, vital parameters where variations could result in immediate danger","e.g. cardiac or respiratory monitoring in critical care."],
+        ["other","Yes, other physiological processes",""],
+        ["no","No",""]]},
+ {id:"ivd", title:"What is the IVD's risk class?",
+  show:a=>(a.role==="device"||a.role==="component")&&a.reg==="ivdr",
+  opts:[["A","Class A (non-sterile)","Self-certified."],["As","Class A sterile",""],["B","Class B",""],["C","Class C",""],["D","Class D",""],
+        ["inhouse","In-house device (IVDR Art. 5(5))",""]]},
+ {id:"ann3", title:"Is it used for emergency patient triage, or to decide who is eligible for public healthcare services?",
+  hint:"These uses are high-risk under Annex III, point 5, even when the system is not a medical device.",
+  show:a=>a.ai&&a.ai!=="no"&&a.role&&!isHigh61(a)&&classKnown(a),
+  opts:[["yes","Yes","Emergency triage or dispatch priority, or eligibility for public assistance including healthcare."],
+        ["no","No",""]]},
+ {id:"who", title:"What is your organisation's role?",
+  show:a=>a.ai&&a.ai!=="no"&&a.role,
+  opts:[["provider","Provider (manufacturer)","You develop the system or place it on the market under your name."],
+        ["deployer","Deployer (user)","You use it under your authority, e.g. a hospital or clinic."],
+        ["both","Both","You build it and also use it in-house or in your own services."]]},
+ {id:"flags", multi:true, title:"Does any of the following apply?",
+  hint:"These trigger transparency duties or change-control questions regardless of risk class. Select all that apply.",
+  show:a=>a.ai&&a.ai!=="no"&&a.who,
+  opts:[["chat","It talks directly with patients or users","Chatbot, voice assistant, symptom checker."],
+        ["gen","It generates text, images, audio or video","Report drafting, synthetic images, generated summaries."],
+        ["emo","It recognises emotions or categorises people by biometrics",""],
+        ["learn","It keeps learning or is updated after release","Retraining, model updates, adaptive algorithms."]]}
+];
+
+/* ---------- logic ---------- */
+function mdrClass(a){
+  if(a.reg!=="mdr")return null;
+  if(a.cls!=="r11")return a.cls||null;
+  if(a.r11a==="yes")return a.r11b||null;
+  if(a.r11a==="no"){ if(!a.r11c)return null; return a.r11c==="vital"?"IIb":a.r11c==="other"?"IIa":"I"; }
+  return null;
+}
+function nbInvolved(a){
+  if(a.reg==="mdr"){const c=mdrClass(a); if(!c)return null; return ["Ix","IIa","IIb","III"].includes(c);}
+  if(a.reg==="ivdr"){ if(!a.ivd)return null; return ["As","B","C","D"].includes(a.ivd);}
+  return false;
+}
+function classKnown(a){
+  if(a.role==="feature"||a.role==="none")return true;
+  if(!a.reg)return false;
+  return nbInvolved(a)!==null;
+}
+function isHigh61(a){ return (a.role==="device"||a.role==="component") && nbInvolved(a)===true; }
+const CLASS_LABEL={I:"Class I",Ix:"Class I (Is/Im/Ir)",IIa:"Class IIa",IIb:"Class IIb",III:"Class III",inhouse:"In-house device",A:"Class A",As:"Class A sterile",B:"Class B",C:"Class C",D:"Class D"};
+
+function assess(a){
+  if(!a.ai)return null;
+  if(a.ai==="no")return {tier:"na",tag:"Outside scope",title:"Probably not an AI system",
+    text:"Rule-based software without inference generally falls outside the AI Act's definition of an AI system. MDR/IVDR obligations are unaffected.",
+    why:["No inference from data (Art. 3(1) AI Act)."],date:null,route:"none"};
+  if(!a.role)return null;
+  const why=[]; let r={};
+  if(a.role==="device"||a.role==="component"){
+    if(!a.reg||!classKnown(a))return {pending:true};
+    const c = a.reg==="mdr"?mdrClass(a):a.ivd;
+    why.push((a.role==="device"?"The AI system is itself a medical device":"The AI system is a safety component of a medical device")+" ("+a.reg.toUpperCase()+").");
+    if(a.cls==="r11")why.push("MDR Annex VIII Rule 11 points to "+CLASS_LABEL[c]+".");
+    if(isHigh61(a)){
+      why.push(CLASS_LABEL[c]+" requires a notified body (third-party conformity assessment).");
+      why.push("Both conditions of Art. 6(1) are met, so it is high-risk via Annex I. The MDR/IVDR class itself does not change.");
+      r={tier:"high",tag:"High-risk · Art. 6(1)",title:"High-risk AI system",
+        text:"Requirements of Chapter III, Section 2 apply on top of "+a.reg.toUpperCase()+". Conformity is assessed in your existing notified-body procedure, with one technical file and one declaration of conformity.",
+        date:"2028-08-02",route:"annex1"};
+    } else {
+      why.push(CLASS_LABEL[c]+" does not involve a notified body, so Art. 6(1) is not met.");
+      r={tier:"low",tag:"Not high-risk via Annex I",title:"Not high-risk under Art. 6(1)",
+        text:"High-risk requirements do not apply through the device route. AI literacy and any transparency duties still apply.",date:null,route:"none"};
+    }
+  } else {
+    why.push(a.role==="feature"?"The AI has no safety function within the device, so it is not a safety component (Art. 6(1)(a)).":"No medical purpose, so MDR/IVDR and Annex I do not apply.");
+    r={tier:"low",tag:"Not high-risk via Annex I",title:"Not high-risk under Art. 6(1)",text:"",date:null,route:"none"};
+  }
+  if(r.route!=="annex1"){
+    if(!a.ann3) { r.pendingAnn3=true; }
+    else if(a.ann3==="yes"){
+      why.push("Emergency triage or eligibility for public healthcare is listed in Annex III, point 5.");
+      r={tier:"high",tag:"High-risk · Annex III",title:"High-risk AI system (Annex III)",
+        text:"High-risk requirements apply from 2 December 2027. A provider may document that the system does not pose a significant risk (Art. 6(3)), but profiling of people is always high-risk.",
+        date:"2027-12-02",route:"annex3"};
+    } else {
+      why.push("Not an Annex III use case.");
+      if(!r.text) r.text="High-risk requirements do not apply. AI literacy measures and any transparency duties under Art. 50 still apply.";
+    }
+  }
+  const f=a.flags||[];
+  if(f.includes("chat"))why.push("Direct interaction with people: users must be told they are dealing with an AI system (Art. 50(1)).");
+  if(f.includes("gen"))why.push("Generated content must be marked in a machine-readable way (Art. 50(2)).");
+  if(f.includes("emo"))why.push("Emotion recognition: deployers must inform the people exposed (Art. 50(3)). Workplace and education uses are prohibited unless for medical or safety reasons (Art. 5(1)(f)).");
+  if(f.includes("learn")&&r.tier==="high")why.push("Post-release learning: pre-determine the changes in your technical documentation, or each substantial modification needs a new conformity assessment (Art. 43(4)).");
+  if(r.tier!=="high"&&f.length===0&&a.who)r.tier=r.tier==="low"?"low":r.tier;
+  if(r.tier==="low"&&(f.includes("chat")||f.includes("gen")||f.includes("emo"))){r.tier="mid";r.tag="Transparency duties";}
+  r.why=why; r.cls=(a.reg==="mdr"?mdrClass(a):a.ivd)||null;
+  return r;
+}
+
+/* ---------- obligations ---------- */
+const OB = [
+ {art:"Art. 4",who:"all",when:"all",t:"AI literacy",d:"Take measures to support the AI literacy of staff and others who operate or use the system on your behalf.",mdr:"Training records under ISO 13485 §6.2",add:"Role-based AI training plan and attendance records; no individual test is required."},
+ {art:"Art. 50(1)",who:"provider",flag:"chat",t:"Disclose AI interaction",d:"Design the system so people know they are interacting with AI.",mdr:"Labelling and IFU, MDR Annex I §23",add:"Disclosure in UI and IFU; usability check that users notice it."},
+ {art:"Art. 50(2)",who:"provider",flag:"gen",t:"Mark generated content",d:"Machine-readable marking of AI-generated text, image, audio or video.",mdr:"Software design documentation (IEC 62304)",add:"Watermark or metadata standard, verification test."},
+ {art:"Art. 50(3)",who:"deployer",flag:"emo",t:"Inform exposed persons",d:"Tell people when emotion recognition or biometric categorisation is used on them.",mdr:"Not covered",add:"Patient and staff information notice; GDPR record."},
+ {art:"Art. 9",who:"provider",high:true,t:"Risk management system",d:"Continuous, lifecycle risk management including foreseeable misuse and risks to fundamental rights.",mdr:"ISO 14971 risk file; MDR Annex I §3",add:"AI hazards: bias, data drift, automation bias, misuse, fundamental-rights impact. Integrate into the same file."},
+ {art:"Art. 10",who:"provider",high:true,t:"Data and data governance",d:"Training, validation and test data must be relevant, representative and examined for bias.",mdr:"Clinical evaluation (Annex XIV); performance evaluation for IVDs",add:"Datasheet per dataset: provenance, demographics, labelling process, bias analysis, split strategy."},
+ {art:"Art. 11 · Annex IV",who:"provider",high:true,t:"Technical documentation",d:"Annex IV content, which may sit in one technical file with the MDR documentation.",mdr:"MDR Annex II and III technical file",add:"Model description, architecture, training method, metrics, cybersecurity measures, change plan."},
+ {art:"Art. 12",who:"provider",high:true,t:"Record-keeping (logging)",d:"Automatic logging of events over the system's lifetime to enable traceability.",mdr:"IEC 62304 software requirements; MDR Annex I §17",add:"Logging requirements, retention, and access for post-market analysis."},
+ {art:"Art. 13",who:"provider",high:true,t:"Transparency and instructions for use",d:"Deployers must be able to interpret outputs: capabilities, limitations, accuracy, input data.",mdr:"IFU, MDR Annex I §23.4",add:"Declared accuracy metrics, intended population, known limitations, input data requirements."},
+ {art:"Art. 14",who:"provider",high:true,t:"Human oversight",d:"Design so that humans can understand, monitor, override or stop the system.",mdr:"Usability engineering file (IEC 62366-1)",add:"Oversight measures, override/stop function, automation-bias mitigations, user training."},
+ {art:"Art. 15",who:"provider",high:true,t:"Accuracy, robustness, cybersecurity",d:"Appropriate and declared accuracy; resilience to errors and AI-specific attacks.",mdr:"MDR Annex I §17.2 and §17.4; MDCG 2019-16",add:"Robustness tests, data-poisoning and adversarial threats in the threat model, accuracy in IFU."},
+ {art:"Art. 17",who:"provider",high:true,t:"Quality management system",d:"QMS covering AI-specific processes.",mdr:"ISO 13485 QMS; MDR Art. 10(9)",add:"Extend existing procedures (data management, model change control) rather than a second QMS."},
+ {art:"Art. 43",who:"provider",high:true,t:"Conformity assessment",d:"Assessed within the MDR/IVDR notified-body procedure.",mdr:"Your existing NB route",add:"Confirm your notified body is designated for the AI Act; plan the timing with them."},
+ {art:"Art. 43(4)",who:"provider",high:true,flag:"learn",t:"Pre-determined changes",d:"Changes pre-determined at the initial assessment are not substantial modifications.",mdr:"Significant-change assessment (MDCG 2020-3)",add:"Documented change control plan for retraining: scope, protocol, acceptance criteria."},
+ {art:"Arts. 47–48",who:"provider",high:true,t:"Declaration of conformity and CE marking",d:"One EU declaration of conformity covering all applicable legislation.",mdr:"MDR Annex IV declaration",add:"Reference the AI Act in the same declaration."},
+ {art:"Art. 72",who:"provider",high:true,t:"Post-market monitoring",d:"Actively collect and analyse performance data over the lifetime.",mdr:"MDR Arts. 83–86 PMS plan and PSUR",add:"Performance and drift monitoring, subgroup metrics, triggers for retraining. Can be integrated in the PMS plan."},
+ {art:"Art. 73",who:"provider",high:true,t:"Serious incident reporting",d:"For devices, MDR vigilance covers most incidents; the AI Act adds infringements of fundamental-rights obligations.",mdr:"MDR Art. 87 vigilance",add:"Add fundamental-rights incidents (e.g. discriminatory outcomes) to your vigilance procedure."},
+ {art:"Art. 26",who:"deployer",high:true,t:"Use according to instructions",d:"Use the system per the IFU, ensure input data is relevant, monitor operation.",mdr:"Hospital procurement and clinical governance",add:"Local SOP, responsible clinician, monitoring routine."},
+ {art:"Art. 26(2)",who:"deployer",high:true,t:"Assign human oversight",d:"Assign oversight to people with the necessary competence, training and authority.",mdr:"—",add:"Named oversight roles and training evidence."},
+ {art:"Art. 26(5)–(6)",who:"deployer",high:true,t:"Monitoring and logs",d:"Report risks and incidents to the provider; keep automatically generated logs for at least six months.",mdr:"Incident reporting to manufacturer",add:"Log retention setting and escalation path."},
+ {art:"Art. 26(7)",who:"deployer",high:true,t:"Inform workers",d:"Inform workers' representatives and affected workers before using a high-risk system at the workplace.",mdr:"—",add:"Works council information (Betriebsrat / Personalrat)."},
+ {art:"Art. 27",who:"deployer",high:true,route:"annex3",t:"Fundamental rights impact assessment",d:"Required for public bodies and private providers of public services using Annex III systems.",mdr:"—",add:"FRIA before first use; notify the market surveillance authority."}
+];
+
+const TL = [
+ {d:"2024-08-01",w:"AI Act enters into force"},
+ {d:"2025-02-02",w:"Prohibitions and AI literacy (Art. 4) apply",k:"all"},
+ {d:"2025-08-02",w:"General-purpose AI model rules apply"},
+ {d:"2026-08-02",w:"Transparency (Art. 50), enforcement and penalties apply",k:"t"},
+ {d:"2027-12-02",w:"High-risk: Annex III uses (incl. emergency triage)",k:"annex3"},
+ {d:"2028-08-02",w:"High-risk: AI in medical devices and IVDs (Annex I)",k:"annex1"}
+];
+
+/* ---------- state ---------- */
+let A = {};
+function load(){
+  try{ const h=decodeURIComponent(location.hash.slice(1)); if(h){ h.split("&").forEach(p=>{const [k,v]=p.split("="); if(k&&v) A[k]= k==="flags"? v.split(",").filter(Boolean): v;}); } }catch(e){}
+}
+function save(){
+  const s=Object.entries(A).filter(([k,v])=>v&&(!Array.isArray(v)||v.length)).map(([k,v])=>k+"="+(Array.isArray(v)?v.join(","):v)).join("&");
+  history.replaceState(null,"",s?"#"+s:location.pathname);
+}
+function prune(){ // drop answers to hidden questions
+  let changed=true;
+  while(changed){changed=false; for(const q of Q){ if(q.show&&!q.show(A)&&A[q.id]!==undefined){delete A[q.id];changed=true;} }}
+}
+
+/* ---------- render ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function renderQuestions(){
+  const box=$("#questions"); let n=0; let html="";
+  for(const q of Q){
+    const vis=!q.show||q.show(A);
+    if(vis)n++;
+    html+=`<div class="q" data-q="${q.id}" ${vis?"":"hidden"}><div class="qhead"><span class="qnum">${vis?String(n).padStart(2,"0"):""}</span><h2>${esc(q.title)}</h2></div>`;
+    if(q.hint)html+=`<p class="hint">${esc(q.hint)}</p>`;
+    html+=`<div class="opts">`;
+    for(const [v,t,d] of q.opts){
+      const checked = q.multi ? (A[q.id]||[]).includes(v) : A[q.id]===v;
+      html+=`<label class="opt"><input type="${q.multi?"checkbox":"radio"}" name="${q.id}" value="${v}" ${checked?"checked":""}><span><span class="t">${esc(t)}</span>${d?`<span class="d">${esc(d)}</span>`:""}</span></label>`;
+    }
+    html+=`</div>`;
+    if((q.id==="r11b"||q.id==="r11c")&&A[q.id]){const c=mdrClass(A); if(c)html+=`<div class="inline-note">Rule 11 suggests <b>${CLASS_LABEL[c]}</b>. Confirm against your intended purpose statement.</div>`;}
+    html+=`</div>`;
+  }
+  box.innerHTML=html;
+}
+function fmtDate(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function daysUntil(s){return Math.ceil((new Date(s+"T00:00:00")-new Date())/86400000);}
+function renderResult(){
+  const r=assess(A), box=$("#result");
+  if(!r){box.innerHTML=`<div class="empty">Start with question 1. The assessment updates as you answer.</div>`;return r;}
+  if(r.pending){box.innerHTML=`<div class="empty">Tell us the device regulation and class to complete the assessment.</div>`;return null;}
+  const cls={high:"high",mid:"mid",low:"low",na:"na"}[r.tier];
+  let h=`<div class="verdict"><span class="tag ${cls}">${esc(r.tag)}</span><h3>${esc(r.title)}</h3>${r.text?`<p>${esc(r.text)}</p>`:""}</div>`;
+  if(r.pendingAnn3)h+=`<p class="why" style="padding-left:20px">One more question decides whether Annex III applies.</p>`;
+  h+=`<ul class="why">${r.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+  if(r.date){const dd=daysUntil(r.date);h+=`<div class="deadline"><div class="l">High-risk obligations apply from</div><div><div class="v">${fmtDate(r.date)}</div><div class="c">${dd>0?dd+" days from today":"in force"}</div></div></div>`;}
+  h+=`<div class="actions"><button class="primary" id="copy">Copy checklist</button><button id="share">Copy share link</button><button id="print">Print / PDF</button></div>`;
+  box.innerHTML=h;
+  $("#copy").onclick=copyMd; $("#share").onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast("Link copied: it contains your answers, nothing else."));};
+  $("#print").onclick=()=>window.print();
+  return r;
+}
+function renderTimeline(r){
+  const today=new Date().toISOString().slice(0,10);
+  $("#tl").innerHTML=TL.map(t=>{
+    const past=t.d<=today, hit=r&&((r.route===t.k)||(t.k==="all")||(t.k==="t"&&r.tier==="mid"));
+    return `<div class="tl-item ${past?"past":""} ${hit?"hit":""}"><div class="dot"></div><div class="date">${fmtDate(t.d)}</div><div class="what">${esc(t.w)}</div><div class="st">${past?"In force":"Upcoming"}</div></div>`;
+  }).join("");
+}
+let CHECKED={};
+try{CHECKED=JSON.parse(localStorage.getItem("aian-checked")||"{}");}catch(e){}
+function obligations(r){
+  if(!r||r.tier==="na")return [];
+  const who=A.who||"provider", f=A.flags||[], high=r.tier==="high";
+  return OB.filter(o=>{
+    if(o.who!=="all"&&!(who==="both"||who===o.who))return false;
+    if(o.high&&!high)return false;
+    if(o.route&&o.route!==r.route)return false;
+    if(o.flag&&!f.includes(o.flag))return false;
+    return true;
+  });
+}
+function renderChecklist(r){
+  const list=obligations(r), sec=$("#check-sec");
+  if(!list.length||!A.who){sec.hidden=true;return;}
+  sec.hidden=false;
+  const whoTxt={provider:"a provider",deployer:"a deployer",both:"a provider and deployer"}[A.who];
+  $("#check-sub").textContent=`${list.length} obligations for ${whoTxt}${r.tier==="high"?" of a high-risk AI system":""}. Tick items off as you go. Progress is stored only in this browser.`;
+  $("#checklist").innerHTML=list.map(o=>{const k=o.art+o.t, c=!!CHECKED[k];
+    return `<tr class="${c?"done":""}"><td class="chk"><input type="checkbox" data-k="${esc(k)}" ${c?"checked":""} aria-label="Done: ${esc(o.t)}"></td><td class="art">${esc(o.art)}</td><td><div class="ttl">${esc(o.t)}</div><div class="sm">${esc(o.d)}</div>${o.who!=="all"?`<span class="pill">${o.who}</span>`:""}</td><td class="sm">${esc(o.mdr)}</td><td class="sm">${esc(o.add)}</td></tr>`;}).join("");
+  const done=list.filter(o=>CHECKED[o.art+o.t]).length;
+  $("#progress").textContent=`${done} of ${list.length} done`;
+  sec.querySelectorAll("input[data-k]").forEach(i=>i.onchange=()=>{CHECKED[i.dataset.k]=i.checked; try{localStorage.setItem("aian-checked",JSON.stringify(CHECKED));}catch(e){} renderChecklist(r);});
+}
+function copyMd(){
+  const r=assess(A); const list=obligations(r);
+  let md=`# AI Act assessment\n\n**Result:** ${r.title} (${r.tag})\n`;
+  if(r.cls)md+=`**Device class:** ${CLASS_LABEL[r.cls]}\n`;
+  if(r.date)md+=`**High-risk obligations apply from:** ${fmtDate(r.date)}\n`;
+  md+=`\n## Reasoning\n${r.why.map(w=>"- "+w).join("\n")}\n\n## Obligations\n`;
+  md+=list.map(o=>`- [${CHECKED[o.art+o.t]?"x":" "}] **${o.art} ${o.t}**: ${o.d} _MDR file:_ ${o.mdr}. _Add:_ ${o.add}`).join("\n");
+  md+=`\n\n_Generated with MedTech AI Act Navigator (${location.href.split("#")[0]}), reviewed 4 Dec 2026. Not legal advice._\n`;
+  navigator.clipboard.writeText(md).then(()=>toast("Checklist copied as Markdown."));
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400);}
+function renderAll(){prune();save();renderQuestions();const r=renderResult();renderTimeline(r);renderChecklist(r);}
+
+$("#questions").addEventListener("change",e=>{
+  const i=e.target; if(!i.name)return; const q=Q.find(x=>x.id===i.name);
+  if(q.multi){const s=new Set(A[q.id]||[]); i.checked?s.add(i.value):s.delete(i.value); A[q.id]=[...s];}
+  else A[q.id]=i.value;
+  const y=window.scrollY; renderAll(); window.scrollTo(0,y);
+});
+$("#reset").onclick=()=>{A={};renderAll();window.scrollTo({top:0,behavior:"smooth"});};
+load(); renderAll();
+</script>
+</body>
+</html>
