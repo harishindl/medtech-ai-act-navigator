@@ -1,6 +1,6 @@
 # MedTech AI Act Navigator
 
-[![Release](https://img.shields.io/github/v/release/harishindl/medtech-ai-act-navigator)](https://github.com/harishindl/medtech-ai-act-navigator/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24845651.svg)](https://doi.org/10.5281/zenodo.24845651) [![Release](https://img.shields.io/github/v/release/harishindl/medtech-ai-act-navigator)](https://github.com/harishindl/medtech-ai-act-navigator/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **Live tool: https://harishindl.github.io/medtech-ai-act-navigator/** · **Deutsch: https://harishindl.github.io/medtech-ai-act-navigator/de/**
 
@@ -39,7 +39,7 @@ This is a structured reading of the law and guidance as of December 2026, not le
 
 - **[METHOD.md](METHOD.md)** lists every rule the tool applies and the article or guidance it comes from, with the date the legal status was last checked.
 - **[CHANGELOG.md](CHANGELOG.md)** records what changed in each release.
-- To cite this tool, use the **"Cite this repository"** button on GitHub (from [CITATION.cff](CITATION.cff)).
+- To cite this tool, use the DOI [10.5281/zenodo.24845651](https://doi.org/10.5281/zenodo.24845651) (always points to the latest version) or the **"Cite this repository"** button on GitHub.
 
 ## Author
 
