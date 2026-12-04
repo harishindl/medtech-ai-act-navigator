@@ -175,6 +175,16 @@ header.top{padding:56px 0 46px}
 .tl-track{background:linear-gradient(90deg,var(--rule-strong),var(--accent-solid))}
 button.primary{background:var(--accent-solid)}
 @media print{header.top{background:#fff;color:#000}header.top::before,header.top::after{display:none}header.top h1,header.top .lede,header.top .kicker{color:#000}}
+
+.examples{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent-solid);border-radius:8px;padding:16px 18px;margin-bottom:26px}
+.ex-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:12px}
+.ex-h b{font:600 17px var(--serif)}
+.ex-h span{color:var(--muted);font-size:13px}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ex-chips button{font:500 13px/1.2 var(--sans);padding:8px 11px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.ex-chips button:hover,.ex-chips button.on{border-color:var(--accent-solid);background:color-mix(in srgb,var(--accent-solid) 10%,var(--card))}
+.ex-chips button small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+@media print{.examples{display:none}}
 </style>
 </head>
 <body>
@@ -194,7 +204,10 @@ button.primary{background:var(--accent-solid)}
 
 <div class="wrap">
 <main>
+  <div>
+  <div class="examples" id="examples"><div class="ex-h"><b>Try an example</b><span>Typical products, one click. Illustrations only — your own intended purpose decides.</span></div><div class="ex-chips" id="exchips"></div></div>
   <div id="questions"></div>
+  </div>
   <aside>
     <div class="panel">
       <div class="ph"><span>Assessment</span><button id="reset" title="Clear all answers">Reset</button></div>
@@ -515,8 +528,25 @@ $("#questions").addEventListener("change",e=>{
   else A[q.id]=i.value;
   const y=window.scrollY; renderAll(); window.scrollTo(0,y);
 });
-$("#reset").onclick=()=>{A={};renderAll();window.scrollTo({top:0,behavior:"smooth"});};
-load(); renderAll();
+$("#reset").onclick=()=>{A={};renderAll();renderExamples();window.scrollTo({top:0,behavior:"smooth"});};
+
+/* ---------- example cases ---------- */
+const EXAMPLES=[
+ ["Chest X-ray triage AI","SaMD, MDR class IIb","ai=yes&role=device&reg=mdr&cls=IIb&who=provider&flags=learn"],
+ ["ECG patch with AF detection","SaMD, MDR class IIa","ai=yes&role=device&reg=mdr&cls=IIa&who=provider"],
+ ["Sepsis early warning in the ICU","via MDR Rule 11","ai=yes&role=device&reg=mdr&cls=r11&r11a=yes&r11b=IIb&who=both"],
+ ["Insulin dose calculation","safety component, class IIb","ai=yes&role=component&reg=mdr&cls=IIb&who=provider"],
+ ["Symptom-checker chatbot","SaMD, class IIa, talks to patients","ai=yes&role=device&reg=mdr&cls=IIa&who=provider&flags=chat"],
+ ["AI for blood-cell classification","IVD, IVDR class C","ai=yes&role=device&reg=ivdr&ivd=C&who=provider"],
+ ["Emergency department triage","not a device, Annex III","ai=yes&role=none&ann3=yes&who=deployer"],
+ ["Hospital staff scheduling","no medical purpose","ai=yes&role=none&ann3=no&who=deployer"]];
+function parseHash(h){const o={};h.split("&").forEach(p=>{const [k,v]=p.split("=");if(k&&v)o[k]=k==="flags"?v.split(",").filter(Boolean):v;});return o;}
+function renderExamples(){const cur=location.hash.slice(1);
+  $("#exchips").innerHTML=EXAMPLES.map(([t,d,h],i)=>`<button data-ex="${i}" class="${cur===h?"on":""}">${esc(t)}<small>${esc(d)}</small></button>`).join("");}
+$("#exchips").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(!b)return;A=parseHash(EXAMPLES[+b.dataset.ex][2]);renderAll();renderExamples();
+  const r=$("#result");if(innerWidth<980)r.scrollIntoView({behavior:"smooth",block:"start"});});
+load(); renderAll(); renderExamples();
+$("#questions").addEventListener("change",renderExamples);
 </script>
 </body>
 </html>

@@ -8,7 +8,7 @@ AI in a medical device now sits under two regulations at once: the MDR or IVDR, 
 - From which date do the obligations apply?
 - Which obligations are new, and where do they fit into the technical file, risk file, PMS plan and QMS we already have?
 
-Answer up to ten questions and you get a classification with the reasoning behind it, a timeline, and a checklist that maps each AI Act article to its MDR/IVDR counterpart. Answers are stored in the page URL, so you can share an assessment by copying the link. The checklist can be copied as Markdown or printed to PDF.
+Pick one of eight example products (chest X-ray triage, ECG patch, sepsis warning, insulin dosing, symptom-checker chatbot, IVD cell classification, emergency triage, staff scheduling) or answer up to ten questions and you get a classification with the reasoning behind it, a timeline, and a checklist that maps each AI Act article to its MDR/IVDR counterpart. Answers are stored in the page URL, so you can share an assessment by copying the link. The checklist can be copied as Markdown or printed to PDF.
 
 ## What it covers
 
