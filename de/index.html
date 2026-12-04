@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Verordnung für Medizinprodukte: Ist Ihre KI hochriskant? | MedTech AI Act Navigator</title>
+<meta name="description" content="Kostenloses Werkzeug für MDR- und IVDR-Hersteller: Prüfen Sie, ob Ihre KI nach der KI-Verordnung (EU AI Act) hochriskant ist, sehen Sie die Frist 2. August 2028 und erhalten Sie eine Checkliste passend zu Ihrer MDR-Dokumentation. Läuft im Browser.">
+<link rel="canonical" href="https://harishindl.github.io/medtech-ai-act-navigator/de/">
+<link rel="alternate" hreflang="en" href="https://harishindl.github.io/medtech-ai-act-navigator/">
+<link rel="alternate" hreflang="de" href="https://harishindl.github.io/medtech-ai-act-navigator/de/">
+<link rel="alternate" hreflang="x-default" href="https://harishindl.github.io/medtech-ai-act-navigator/">
+<meta name="author" content="Harish Thotli">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%230f766e%27/%3E%3Ctext%20x=%2732%27%20y=%2744%27%20font-family=%27Georgia,serif%27%20font-size=%2738%27%20font-weight=%27700%27%20fill=%27white%27%20text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harish Thotli – open-source tools">
+<meta property="og:title" content="MedTech AI Act Navigator">
+<meta property="og:description" content="Ist Ihre Medizin-KI nach der KI-Verordnung hochriskant? Einstufung, Fristen und eine MDR-Checkliste in zwei Minuten.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://harishindl.github.io/medtech-ai-act-navigator/de/">
+<meta property="og:image" content="https://harishindl.github.io/medtech-ai-act-navigator/de/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MedTech AI Act Navigator">
+<meta name="twitter:description" content="Ist Ihre Medizin-KI nach der KI-Verordnung hochriskant? Einstufung, Fristen und eine MDR-Checkliste in zwei Minuten.">
+<meta name="twitter:image" content="https://harishindl.github.io/medtech-ai-act-navigator/de/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MedTech AI Act Navigator", "url": "https://harishindl.github.io/medtech-ai-act-navigator/de/", "description": "Kostenloses Werkzeug für MDR- und IVDR-Hersteller: Prüfen Sie, ob Ihre KI nach der KI-Verordnung (EU AI Act) hochriskant ist, sehen Sie die Frist 2. August 2028 und erhalten Sie eine Checkliste passend zu Ihrer MDR-Dokumentation. Läuft im Browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/harishindl/medtech-ai-act-navigator", "author": {"@type": "Person", "name": "Harish Thotli", "url": "https://harishindl.github.io/", "sameAs": ["https://github.com/harishindl", "https://www.linkedin.com/in/harishthotli"]}, "image": "https://harishindl.github.io/medtech-ai-act-navigator/de/og.png", "dateModified": "2026-12-04", "inLanguage": "de"}, {"@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Ist KI in einem Medizinprodukt nach der KI-Verordnung hochriskant?", "acceptedAnswer": {"@type": "Answer", "text": "Nach Artikel 6 Absatz 1 ist sie hochriskant, wenn zwei Bedingungen zusammen erfüllt sind: Das KI-System ist selbst ein Medizinprodukt oder ein Sicherheitsbauteil eines solchen, und das Produkt braucht eine Konformitätsbewertung durch eine Benannte Stelle nach MDR oder IVDR. Praktisch betrifft das die MDR-Klassen IIa, IIb und III, Klasse-I-Produkte, die steril sind, eine Messfunktion haben oder wiederverwendbare chirurgische Instrumente sind, sowie die IVDR-Klassen B, C, D und sterile Klasse-A-Produkte. Selbstzertifizierte Klasse-I-Produkte und Eigenherstellungen sind über diesen Weg nicht hochriskant."}}, {"@type": "Question", "name": "Ab wann gelten die Pflichten der KI-Verordnung für Medizinprodukte?", "acceptedAnswer": {"@type": "Answer", "text": "Der Digital-Omnibus zur KI, Verordnung (EU) 2026/1744, hat den Termin für Hochrisiko-KI in Produkten nach Anhang I, zu denen Medizinprodukte und IVD gehören, vom 2. August 2027 auf den 2. August 2028 verschoben. Eigenständige Hochrisiko-Verwendungen nach Anhang III, etwa die Notfall-Triage, gelten ab dem 2. Dezember 2027. KI-Kompetenz und Verbote gelten seit dem 2. Februar 2025, die Transparenzpflichten nach Artikel 50 seit dem 2. August 2026."}}, {"@type": "Question", "name": "Ändert die KI-Verordnung die MDR-Risikoklasse meines Produkts?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Einstufung als hochriskant nach der KI-Verordnung hebt ein Produkt nicht in eine höhere MDR- oder IVDR-Klasse. Die KI-Verordnung fügt Anforderungen hinzu, etwa zu Daten-Governance, Protokollierung, menschlicher Aufsicht und angegebener Genauigkeit."}}, {"@type": "Question", "name": "Brauche ich eine zweite technische Dokumentation oder eine zweite Benannte Stelle?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei KI in Medizinprodukten wird die Konformität mit der KI-Verordnung im bestehenden Verfahren der Benannten Stelle nach MDR oder IVDR bewertet. Die Dokumentation nach KI-Verordnung kann Teil derselben technischen Dokumentation sein, mit einer gemeinsamen EU-Konformitätserklärung. Ihre Benannte Stelle muss allerdings auch für die KI-Verordnung benannt sein; klären Sie das früh."}}, {"@type": "Question", "name": "Was gilt, wenn unser Modell nach der Freigabe weiterlernt?", "acceptedAnswer": {"@type": "Answer", "text": "Änderungen, die bei der ersten Konformitätsbewertung vorab festgelegt und dokumentiert wurden, gelten nicht als wesentliche Änderungen (Artikel 43 Absatz 4). Alles außerhalb dieses Plans braucht eine neue Bewertung. Ein dokumentierter Änderungsplan für das Nachtraining mit Umfang, Protokoll und Akzeptanzkriterien lohnt sich deshalb frühzeitig."}}, {"@type": "Question", "name": "Ist das eine Rechtsberatung?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das Werkzeug bildet Artikel 6 der KI-Verordnung und die Leitlinie MDCG 2025-6 / AIB 2025-1 mit Stand Dezember 2026 ab. Grenzfälle, etwa ob Software ein Medizinprodukt oder ein Sicherheitsbauteil ist, gehören zu einer regulatorischen Fachperson und zu Ihrer Benannten Stelle."}}]}]}</script>
+<style>
+:root{
+  --paper:#f6f5f0; --card:#ffffff; --ink:#17171b; --muted:#5e5e68; --faint:#8a8a93;
+  --rule:#dad7cd; --rule-strong:#bdb9ad;
+  --accent:#0f766e; --accent-soft:#dcefeb; --accent-ink:#ffffff;
+  --warn:#9a4a08; --warn-soft:#f8ecdf; --bad:#9b1c1c; --bad-soft:#f7e4e2; --ok:#1d6b3a; --ok-soft:#e4f0e7;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Charter,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#141416; --card:#1c1c20; --ink:#ececec; --muted:#a9a9b2; --faint:#7d7d86;
+  --rule:#2f2f35; --rule-strong:#45454d;
+  --accent:#5fb8ad; --accent-soft:#1d3532; --accent-ink:#0d1d1b;
+  --warn:#e3a463; --warn-soft:#3a2a1a; --bad:#ef8a85; --bad-soft:#3b1f1e; --ok:#7cc896; --ok-soft:#1c3324;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 var(--sans)}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid var(--rule);padding:44px 0 30px}
+.kicker{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(34px,5vw,54px)/1.04 var(--serif);letter-spacing:-.015em;margin:14px 0 14px;max-width:16ch}
+.lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:12.5px/1.4 var(--mono);color:var(--faint)}
+.meta b{color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:44px;padding:36px 0 60px}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.q{border-top:1px solid var(--rule);padding:22px 0 24px}
+.q:first-child{border-top:0;padding-top:0}
+.q[hidden]{display:none}
+.qhead{display:flex;gap:14px;align-items:baseline}
+.qnum{font:600 12px/1 var(--mono);color:var(--faint);min-width:22px}
+.q h2{font:600 19px/1.3 var(--serif);margin:0}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0 36px;max-width:60ch}
+.opts{margin:14px 0 0 36px;display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;padding:10px 14px;border:1px solid var(--rule);background:var(--card);border-radius:6px;cursor:pointer;transition:border-color .12s}
+.opt:hover{border-color:var(--rule-strong)}
+.opt input{margin:3px 0 0;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.opt .t{font-weight:600;font-size:14.5px}
+.opt .d{display:block;color:var(--muted);font-size:13.5px;font-weight:400;margin-top:1px}
+.inline-note{margin:12px 0 0 36px;padding:10px 14px;background:var(--accent-soft);border-radius:6px;font-size:14px}
+.inline-note b{font-family:var(--mono);font-size:13px}
+aside{position:sticky;top:20px;align-self:start}
+@media (max-width:980px){aside{position:static}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.panel .ph{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.panel .ph span{font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.verdict{padding:20px 20px 6px}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:3px}
+.tag.high{background:var(--bad-soft);color:var(--bad)}
+.tag.mid{background:var(--warn-soft);color:var(--warn)}
+.tag.low{background:var(--ok-soft);color:var(--ok)}
+.tag.na{background:var(--rule);color:var(--muted)}
+.verdict h3{font:600 23px/1.2 var(--serif);margin:12px 0 8px}
+.verdict p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.why{margin:0;padding:0 20px 14px 38px;font-size:13.5px;color:var(--muted)}
+.why li{margin:3px 0}
+.deadline{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px;border-top:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 60%,var(--card))}
+.deadline .l{font-size:13px;color:var(--muted)}
+.deadline .v{font:600 20px/1 var(--serif)}
+.deadline .c{font:12px/1 var(--mono);color:var(--faint);margin-top:4px;text-align:right}
+.actions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--rule);flex-wrap:wrap}
+button{font:600 13px/1 var(--sans);padding:9px 12px;border-radius:5px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.empty{padding:26px 20px;color:var(--muted);font-size:14px}
+section.out{border-top:1px solid var(--rule);padding:40px 0}
+section.out h2{font:600 28px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+section.out .sub{color:var(--muted);margin:0 0 24px;max-width:70ch}
+/* timeline */
+.tl{position:relative;margin:30px 0 10px;padding-top:8px}
+.tl-track{position:relative;height:2px;background:var(--rule-strong);margin:0 6px}
+.tl-items{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:-7px}
+@media (max-width:760px){.tl-items{grid-template-columns:1fr 1fr}}
+.tl-item .dot{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--rule-strong)}
+.tl-item.past .dot{background:var(--rule-strong)}
+.tl-item.hit .dot{border-color:var(--accent);background:var(--accent)}
+.tl-item .date{font:600 12.5px/1.2 var(--mono);margin:12px 0 4px}
+.tl-item .what{font-size:13.5px;color:var(--muted)}
+.tl-item.hit .what{color:var(--ink)}
+.tl-item .st{font:11px/1 var(--mono);color:var(--faint);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+/* checklist */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:600 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule-strong)}
+td{padding:13px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.art{font:600 13px/1.4 var(--mono);white-space:nowrap}
+td .ttl{font-weight:600}
+td .sm{color:var(--muted);font-size:13.5px}
+td.chk{width:34px}
+td.chk input{accent-color:var(--accent);width:16px;height:16px}
+tr.done td{opacity:.55}
+.pill{display:inline-block;font:11px/1 var(--mono);padding:3px 6px;border:1px solid var(--rule-strong);border-radius:3px;color:var(--muted);margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.progress{font:12.5px var(--mono);color:var(--muted);margin:0 0 12px}
+footer{border-top:1px solid var(--rule);padding:28px 0 50px;color:var(--muted);font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+.src li{margin:4px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .q,.actions,aside .ph button,footer .noprint,.opts{display:none!important}
+  main{display:block;padding:0}
+  aside{position:static;margin-bottom:20px}
+  header.top{padding-top:0}
+  .panel,.tblwrap{border-color:#999}
+  #questions{display:none}
+}
+
+.faq-sec{border-top:1px solid var(--rule);padding:40px 0 10px}
+.faq-sec h2{font:600 28px/1.15 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+.faq-sec details{border-top:1px solid var(--rule);padding:0}
+.faq-sec details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-sec summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font:600 17px/1.35 var(--serif);position:relative}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 22px var(--sans);color:var(--muted)}
+.faq-sec details[open] summary::after{content:"–"}
+.faq-sec details p{margin:0 0 18px;color:var(--muted);max-width:76ch}
+.star-cta{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+:root{--hero:#0f766e;--accent-solid:#0f766e}
+@media (prefers-color-scheme:dark){:root{--hero:#0b5f58}}
+
+/* ---- vivid hero ---- */
+header.top{background:var(--hero);color:#fff;position:relative;overflow:hidden;border:0}
+header.top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.24) .8px,transparent 1.3px);background-size:14px 14px;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 90%);mask-image:linear-gradient(100deg,transparent 35%,#000 90%);pointer-events:none}
+header.top::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03);pointer-events:none}
+header.top .wrap{position:relative;z-index:1}
+header.top .kicker{color:rgba(255,255,255,.78)}
+header.top h1{color:#fff}
+header.top .lede{color:rgba(255,255,255,.88)}
+header.top .meta{color:rgba(255,255,255,.66)} header.top .meta b{color:#fff}
+header.top input{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
+header.top input::placeholder{color:rgba(255,255,255,.6)}
+button.primary{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
+button.primary:hover{filter:brightness(1.08);border-color:var(--accent-solid)}
+nav.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent-solid);color:var(--ink)}
+.faq-sec summary::after{color:var(--accent-solid)}
+.faq-sec h2::before,section.out h2::before{content:"";display:block;width:36px;height:4px;background:var(--accent-solid);margin-bottom:14px;border-radius:2px}
+header.top{padding:56px 0 46px}
+.opt:has(input:checked){border-color:var(--accent-solid);box-shadow:inset 4px 0 0 var(--accent-solid);background:color-mix(in srgb,var(--accent-solid) 5%,var(--card))}
+.panel{border-top:4px solid var(--accent-solid)}
+.tl-item.hit .dot{border-color:var(--accent-solid);background:var(--accent-solid);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent-solid) 20%,transparent)}
+.tl-track{background:linear-gradient(90deg,var(--rule-strong),var(--accent-solid))}
+button.primary{background:var(--accent-solid)}
+@media print{header.top{background:#fff;color:#000}header.top::before,header.top::after{display:none}header.top h1,header.top .lede,header.top .kicker{color:#000}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">MDR / IVDR &times; EU AI Act</div>
+    <h1>MedTech AI Act Navigator</h1>
+    <p class="lede">Beantworten Sie einige Fragen zu Ihrem KI-gestützten Produkt. Sie sehen, ob es nach der KI-Verordnung (EU AI Act) hochriskant ist, welche Frist gilt und wo jede Pflicht in Ihre bestehende MDR-Dokumentation gehört.</p>
+    <div class="meta">
+      <span>Recht: <b>VO (EU) 2024/1689</b>, geändert durch <b>2026/1744</b></span>
+      <span>Leitlinie: <b>MDCG 2025-6 / AIB 2025-1</b></span>
+      <span>Stand: <b>4. Dez. 2026</b></span>
+      <span>Läuft im Browser – nichts wird hochgeladen</span> <span><a href="../" hreflang="en" style="color:#fff">English version</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <div id="questions"></div>
+  <aside>
+    <div class="panel">
+      <div class="ph"><span>Bewertung</span><button id="reset" title="Alle Antworten löschen">Zurücksetzen</button></div>
+      <div id="result"><div class="empty">Beginnen Sie mit Frage 1. Die Bewertung aktualisiert sich mit jeder Antwort.</div></div>
+    </div>
+  </aside>
+</main>
+
+<section class="out" id="timeline-sec">
+  <h2>Zeitplan</h2>
+  <p class="sub">Wann welche Teile der KI-Verordnung gelten. Das für Ihr Produkt maßgebliche Datum wird hervorgehoben, sobald Sie die Fragen beantwortet haben.</p>
+  <div class="tl"><div class="tl-track"></div><div class="tl-items" id="tl"></div></div>
+</section>
+
+<section class="out" id="check-sec" hidden>
+  <h2>Ihre Pflichten, zugeordnet zur MDR</h2>
+  <p class="sub" id="check-sub"></p>
+  <p class="progress" id="progress"></p>
+  <div class="tblwrap"><table>
+    <thead><tr><th></th><th>KI-VO</th><th>Pflicht</th><th>Wo in Ihrer MDR-Akte</th><th>Was ergänzen</th></tr></thead>
+    <tbody id="checklist"></tbody>
+  </table></div>
+</section>
+
+<section class="faq-sec" id="faq"><h2>Häufige Fragen</h2><details><summary>Ist KI in einem Medizinprodukt nach der KI-Verordnung hochriskant?</summary><p>Nach Artikel 6 Absatz 1 ist sie hochriskant, wenn zwei Bedingungen zusammen erfüllt sind: Das KI-System ist selbst ein Medizinprodukt oder ein Sicherheitsbauteil eines solchen, und das Produkt braucht eine Konformitätsbewertung durch eine Benannte Stelle nach MDR oder IVDR. Praktisch betrifft das die MDR-Klassen IIa, IIb und III, Klasse-I-Produkte, die steril sind, eine Messfunktion haben oder wiederverwendbare chirurgische Instrumente sind, sowie die IVDR-Klassen B, C, D und sterile Klasse-A-Produkte. Selbstzertifizierte Klasse-I-Produkte und Eigenherstellungen sind über diesen Weg nicht hochriskant.</p></details><details><summary>Ab wann gelten die Pflichten der KI-Verordnung für Medizinprodukte?</summary><p>Der Digital-Omnibus zur KI, Verordnung (EU) 2026/1744, hat den Termin für Hochrisiko-KI in Produkten nach Anhang I, zu denen Medizinprodukte und IVD gehören, vom 2. August 2027 auf den 2. August 2028 verschoben. Eigenständige Hochrisiko-Verwendungen nach Anhang III, etwa die Notfall-Triage, gelten ab dem 2. Dezember 2027. KI-Kompetenz und Verbote gelten seit dem 2. Februar 2025, die Transparenzpflichten nach Artikel 50 seit dem 2. August 2026.</p></details><details><summary>Ändert die KI-Verordnung die MDR-Risikoklasse meines Produkts?</summary><p>Nein. Die Einstufung als hochriskant nach der KI-Verordnung hebt ein Produkt nicht in eine höhere MDR- oder IVDR-Klasse. Die KI-Verordnung fügt Anforderungen hinzu, etwa zu Daten-Governance, Protokollierung, menschlicher Aufsicht und angegebener Genauigkeit.</p></details><details><summary>Brauche ich eine zweite technische Dokumentation oder eine zweite Benannte Stelle?</summary><p>Nein. Bei KI in Medizinprodukten wird die Konformität mit der KI-Verordnung im bestehenden Verfahren der Benannten Stelle nach MDR oder IVDR bewertet. Die Dokumentation nach KI-Verordnung kann Teil derselben technischen Dokumentation sein, mit einer gemeinsamen EU-Konformitätserklärung. Ihre Benannte Stelle muss allerdings auch für die KI-Verordnung benannt sein; klären Sie das früh.</p></details><details><summary>Was gilt, wenn unser Modell nach der Freigabe weiterlernt?</summary><p>Änderungen, die bei der ersten Konformitätsbewertung vorab festgelegt und dokumentiert wurden, gelten nicht als wesentliche Änderungen (Artikel 43 Absatz 4). Alles außerhalb dieses Plans braucht eine neue Bewertung. Ein dokumentierter Änderungsplan für das Nachtraining mit Umfang, Protokoll und Akzeptanzkriterien lohnt sich deshalb frühzeitig.</p></details><details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Das Werkzeug bildet Artikel 6 der KI-Verordnung und die Leitlinie MDCG 2025-6 / AIB 2025-1 mit Stand Dezember 2026 ab. Grenzfälle, etwa ob Software ein Medizinprodukt oder ein Sicherheitsbauteil ist, gehören zu einer regulatorischen Fachperson und zu Ihrer Benannten Stelle.</p></details></section>
+<footer>
+  <div class="cols">
+    <div>
+      <p><b>Keine Rechtsberatung.</b> Das Werkzeug bildet die Klassifizierungslogik von Artikel 6 der KI-Verordnung und die Leitlinie MDCG 2025-6 / AIB 2025-1 mit Stand Dezember 2026 ab. Grenzfälle (Qualifizierung als Medizinprodukt, Status als Sicherheitsbauteil, Ausnahmen nach Artikel 6 Abs. 3) erfordern eine fachkundige regulatorische Prüfung und gegebenenfalls Ihre Benannte Stelle.</p>
+      <ul class="src">
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=de" rel="noopener">Verordnung (EU) 2024/1689 (KI-Verordnung)</a></li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj?locale=de" rel="noopener">Verordnung (EU) 2026/1744 (Digital-Omnibus zur KI)</a></li>
+        <li><a href="https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en" rel="noopener">MDCG 2025-6 / AIB 2025-1: Zusammenspiel von MDR/IVDR und KI-Verordnung</a></li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj?locale=de" rel="noopener">Verordnung (EU) 2017/745 (MDR), Anhang VIII Regel 11</a></li>
+      </ul>
+    </div>
+    <div class="noprint">
+      <p>Erstellt von <a href="https://www.linkedin.com/in/harishthotli">Harish Thotli</a>, Projektmanager in der regulierten Medizintechnik-Entwicklung.</p>
+      <p><a href="https://github.com/harishindl/medtech-ai-act-navigator">Quellcode auf GitHub</a> · <a class="star-cta" href="https://github.com/harishindl/medtech-ai-act-navigator">★ Auf GitHub einen Stern geben</a>, wenn es Ihnen Zeit gespart hat – so finden es auch andere. · MIT-Lizenz · Korrekturen gern als Issue.</p>
+    </div>
+  </div>
+<p class="more-tools">Weitere kostenlose Werkzeuge: <a href="https://harishindl.github.io/ai-register/de/">AI Register (KI-Register)</a> · <a href="https://harishindl.github.io/trace-matrix/">Trace</a> · <a href="https://harishindl.github.io/ai-use-case-canvas/">AI Use Case Canvas</a> · <a href="https://harishindl.github.io/pm-pocket-kit/">PM Pocket Kit</a> · <a href="https://harishindl.github.io/">Alle Werkzeuge</a></p>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- question model ---------- */
+const Q = [
+ {id:"ai", title:"Lernt die Software aus Daten oder leitet sie ihre Ausgaben ab?",
+  hint:"Die KI-Verordnung erfasst maschinengestützte Systeme, die aus Eingaben ableiten, wie sie Ausgaben wie Vorhersagen, Klassifikationen oder Empfehlungen erzeugen. Feste, vollständig von Menschen geschriebene Regeln sind in der Regel kein KI-System.",
+  opts:[["yes","Ja","Maschinelles Lernen, Deep Learning, statistische Modelle, LLMs oder andere Inferenz."],
+        ["no","Nein","Nur deterministische Regeln und Formeln."],
+        ["unsure","Unklar","Vorerst wie „Ja“ behandeln und mit dem Entwicklungsteam klären."]]},
+ {id:"role", title:"Welche Rolle spielt die KI im Medizinprodukt?",
+  hint:"Software ist nicht schon deshalb ein Sicherheitsbauteil, weil sie in einem regulierten Produkt steckt. Sie muss eine Sicherheitsfunktion erfüllen, oder ihr Ausfall muss Gesundheit oder Sicherheit gefährden.",
+  show:a=>a.ai&&a.ai!=="no",
+  opts:[["device","Sie ist selbst ein Medizinprodukt","Medizinprodukte-Software (MDSW) oder ein IVD, z. B. ein diagnostischer Bildklassifikator."],
+        ["component","Sie ist ein Sicherheitsbauteil eines Produkts","z. B. Alarmlogik, Dosisberechnung, Regelung in einer Infusionspumpe oder einem Beatmungsgerät."],
+        ["feature","Eine Produktfunktion ohne Sicherheitsfunktion","z. B. intelligente Terminplanung oder Personalisierung der Bedienoberfläche."],
+        ["none","Kein medizinischer Zweck","Krankenhausverwaltung, Dokumentation, Kodierung, Personalplanung, allgemeine Produktivität."]]},
+ {id:"reg", title:"Welche Produktverordnung gilt?",
+  show:a=>a.role==="device"||a.role==="component",
+  opts:[["mdr","MDR – Verordnung (EU) 2017/745","Medizinprodukte und Medizinprodukte-Software."],
+        ["ivdr","IVDR – Verordnung (EU) 2017/746","In-vitro-Diagnostika, einschließlich diagnostischer Software."]]},
+ {id:"cls", title:"Welche Risikoklasse hat das Produkt?",
+  hint:"Maßgeblich ist die Klasse des Produkts, zu dem die KI gehört. Ist die Software selbst das Produkt und noch nicht klassifiziert, wählen Sie „Bei der Klassifizierung helfen“.",
+  show:a=>(a.role==="device"||a.role==="component")&&a.reg==="mdr",
+  opts:[["I","Klasse I","Nicht steril, ohne Messfunktion, kein wiederverwendbares chirurgisches Instrument. Selbstzertifizierung."],
+        ["Ix","Klasse I steril, mit Messfunktion oder wiederverwendbar chirurgisch (Is / Im / Ir)","Benannte Stelle für diese Aspekte beteiligt."],
+        ["IIa","Klasse IIa",""],["IIb","Klasse IIb",""],["III","Klasse III",""],
+        ["inhouse","Eigenherstellung (Art. 5 Abs. 5 MDR)","Nur innerhalb einer Gesundheitseinrichtung hergestellt und verwendet."],
+        ["r11","Bei der Klassifizierung helfen (MDR Regel 11)","Drei kurze Fragen unten beantworten."]]},
+ {id:"r11a", title:"Regel 11 – Liefert die Software Informationen, die für Entscheidungen zu Diagnose oder Therapie herangezogen werden?",
+  show:a=>a.cls==="r11"&&a.reg==="mdr"&&(a.role==="device"||a.role==="component"),
+  opts:[["yes","Ja","z. B. erkennt Befunde, berechnet Risikoscores, empfiehlt Therapie oder Dosis."],
+        ["no","Nein",""]]},
+ {id:"r11b", title:"Regel 11 – Was wäre die schwerste plausible Folge, wenn diese Information falsch ist?",
+  show:a=>a.cls==="r11"&&a.r11a==="yes",
+  opts:[["III","Tod oder irreversible Verschlechterung des Gesundheitszustands",""],
+        ["IIb","Schwerwiegende Verschlechterung des Gesundheitszustands oder ein chirurgischer Eingriff",""],
+        ["IIa","Etwas weniger Schweres",""]]},
+ {id:"r11c", title:"Regel 11 – Überwacht die Software physiologische Prozesse?",
+  show:a=>a.cls==="r11"&&a.r11a==="no",
+  opts:[["vital","Ja, Vitalparameter, deren Schwankungen zu einer unmittelbaren Gefahr führen können","z. B. Herz- oder Atemüberwachung in der Intensivmedizin."],
+        ["other","Ja, andere physiologische Prozesse",""],
+        ["no","Nein",""]]},
+ {id:"ivd", title:"Welche Risikoklasse hat das IVD?",
+  show:a=>(a.role==="device"||a.role==="component")&&a.reg==="ivdr",
+  opts:[["A","Klasse A (nicht steril)","Selbstzertifizierung."],["As","Klasse A steril",""],["B","Klasse B",""],["C","Klasse C",""],["D","Klasse D",""],
+        ["inhouse","Eigenherstellung (Art. 5 Abs. 5 IVDR)",""]]},
+ {id:"ann3", title:"Wird das System für die Triage von Notfallpatienten verwendet oder um zu entscheiden, wer Anspruch auf öffentliche Gesundheitsleistungen hat?",
+  hint:"Diese Verwendungen sind nach Anhang III Nummer 5 hochriskant, auch wenn das System kein Medizinprodukt ist.",
+  show:a=>a.ai&&a.ai!=="no"&&a.role&&!isHigh61(a)&&classKnown(a),
+  opts:[["yes","Ja","Notfall-Triage oder Priorisierung von Einsätzen, oder Anspruch auf öffentliche Unterstützungsleistungen einschließlich Gesundheitsleistungen."],
+        ["no","Nein",""]]},
+ {id:"who", title:"Welche Rolle hat Ihre Organisation?",
+  show:a=>a.ai&&a.ai!=="no"&&a.role,
+  opts:[["provider","Anbieter (Hersteller)","Sie entwickeln das System oder bringen es unter Ihrem Namen in Verkehr."],
+        ["deployer","Betreiber (Anwender)","Sie verwenden es in eigener Verantwortung, z. B. als Klinik oder Praxis."],
+        ["both","Beides","Sie entwickeln es und setzen es auch selbst ein."]]},
+ {id:"flags", multi:true, title:"Trifft eines der folgenden Merkmale zu?",
+  hint:"Diese lösen unabhängig von der Risikoklasse Transparenzpflichten oder Fragen der Änderungssteuerung aus. Mehrfachauswahl möglich.",
+  show:a=>a.ai&&a.ai!=="no"&&a.who,
+  opts:[["chat","Es kommuniziert direkt mit Patienten oder Nutzern","Chatbot, Sprachassistent, Symptom-Checker."],
+        ["gen","Es erzeugt Text, Bilder, Audio oder Video","Befundentwürfe, synthetische Bilder, generierte Zusammenfassungen."],
+        ["emo","Es erkennt Emotionen oder kategorisiert Personen biometrisch",""],
+        ["learn","Es lernt nach der Freigabe weiter oder wird aktualisiert","Nachtraining, Modell-Updates, adaptive Algorithmen."]]}
+];
+
+/* ---------- logic ---------- */
+function mdrClass(a){
+  if(a.reg!=="mdr")return null;
+  if(a.cls!=="r11")return a.cls||null;
+  if(a.r11a==="yes")return a.r11b||null;
+  if(a.r11a==="no"){ if(!a.r11c)return null; return a.r11c==="vital"?"IIb":a.r11c==="other"?"IIa":"I"; }
+  return null;
+}
+function nbInvolved(a){
+  if(a.reg==="mdr"){const c=mdrClass(a); if(!c)return null; return ["Ix","IIa","IIb","III"].includes(c);}
+  if(a.reg==="ivdr"){ if(!a.ivd)return null; return ["As","B","C","D"].includes(a.ivd);}
+  return false;
+}
+function classKnown(a){
+  if(a.role==="feature"||a.role==="none")return true;
+  if(!a.reg)return false;
+  return nbInvolved(a)!==null;
+}
+function isHigh61(a){ return (a.role==="device"||a.role==="component") && nbInvolved(a)===true; }
+const CLASS_LABEL={I:"Klasse I",Ix:"Klasse I (Is/Im/Ir)",IIa:"Klasse IIa",IIb:"Klasse IIb",III:"Klasse III",inhouse:"Eigenherstellung",A:"Klasse A",As:"Klasse A steril",B:"Klasse B",C:"Klasse C",D:"Klasse D"};
+
+function assess(a){
+  if(!a.ai)return null;
+  if(a.ai==="no")return {tier:"na",tag:"Außerhalb des Anwendungsbereichs",title:"Wahrscheinlich kein KI-System",
+    text:"Regelbasierte Software ohne Inferenz fällt in der Regel nicht unter die Definition eines KI-Systems. Die Pflichten nach MDR/IVDR bleiben unberührt.",
+    why:["Keine Ableitung aus Daten (Art. 3 Nr. 1 KI-Verordnung)."],date:null,route:"none"};
+  if(!a.role)return null;
+  const why=[]; let r={};
+  if(a.role==="device"||a.role==="component"){
+    if(!a.reg||!classKnown(a))return {pending:true};
+    const c = a.reg==="mdr"?mdrClass(a):a.ivd;
+    why.push((a.role==="device"?"Das KI-System ist selbst ein Medizinprodukt":"Das KI-System ist ein Sicherheitsbauteil eines Medizinprodukts")+" ("+a.reg.toUpperCase()+").");
+    if(a.cls==="r11")why.push("MDR Anhang VIII Regel 11 ergibt "+CLASS_LABEL[c]+".");
+    if(isHigh61(a)){
+      why.push(CLASS_LABEL[c]+" erfordert eine Benannte Stelle (Konformitätsbewertung durch Dritte).");
+      why.push("Beide Bedingungen von Art. 6 Abs. 1 sind erfüllt, das System ist also über Anhang I hochriskant. Die MDR/IVDR-Klasse selbst ändert sich nicht.");
+      r={tier:"high",tag:"Hochrisiko · Art. 6 Abs. 1",title:"Hochrisiko-KI-System",
+        text:"Die Anforderungen aus Kapitel III Abschnitt 2 gelten zusätzlich zur "+a.reg.toUpperCase()+". Die Konformität wird im bestehenden Verfahren mit der Benannten Stelle bewertet, mit einer technischen Dokumentation und einer Konformitätserklärung.",
+        date:"2028-08-02",route:"annex1"};
+    } else {
+      why.push(CLASS_LABEL[c]+" erfordert keine Benannte Stelle, Art. 6 Abs. 1 ist also nicht erfüllt.");
+      r={tier:"low",tag:"Nicht hochriskant über Anhang I",title:"Nicht hochriskant nach Art. 6 Abs. 1",
+        text:"Die Hochrisiko-Anforderungen gelten nicht über den Produktweg. KI-Kompetenz und etwaige Transparenzpflichten gelten weiterhin.",date:null,route:"none"};
+    }
+  } else {
+    why.push(a.role==="feature"?"Die KI hat keine Sicherheitsfunktion im Produkt und ist daher kein Sicherheitsbauteil (Art. 6 Abs. 1 Buchst. a).":"Kein medizinischer Zweck, daher gelten MDR/IVDR und Anhang I nicht.");
+    r={tier:"low",tag:"Nicht hochriskant über Anhang I",title:"Nicht hochriskant nach Art. 6 Abs. 1",text:"",date:null,route:"none"};
+  }
+  if(r.route!=="annex1"){
+    if(!a.ann3) { r.pendingAnn3=true; }
+    else if(a.ann3==="yes"){
+      why.push("Notfall-Triage und Anspruch auf öffentliche Gesundheitsleistungen sind in Anhang III Nummer 5 aufgeführt.");
+      r={tier:"high",tag:"Hochrisiko · Anhang III",title:"Hochrisiko-KI-System (Anhang III)",
+        text:"Die Hochrisiko-Anforderungen gelten ab dem 2. Dezember 2027. Ein Anbieter kann dokumentieren, dass das System kein erhebliches Risiko darstellt (Art. 6 Abs. 3); Profiling von Personen ist jedoch immer hochriskant.",
+        date:"2027-12-02",route:"annex3"};
+    } else {
+      why.push("Kein Anwendungsfall nach Anhang III.");
+      if(!r.text) r.text="Die Hochrisiko-Anforderungen gelten nicht. Maßnahmen zur KI-Kompetenz und etwaige Transparenzpflichten nach Art. 50 gelten weiterhin.";
+    }
+  }
+  const f=a.flags||[];
+  if(f.includes("chat"))why.push("Direkte Interaktion mit Menschen: Nutzer müssen erfahren, dass sie mit einem KI-System interagieren (Art. 50 Abs. 1).");
+  if(f.includes("gen"))why.push("Generierte Inhalte müssen maschinenlesbar gekennzeichnet werden (Art. 50 Abs. 2).");
+  if(f.includes("emo"))why.push("Emotionserkennung: Betreiber müssen die betroffenen Personen informieren (Art. 50 Abs. 3). Am Arbeitsplatz und in Bildungseinrichtungen ist sie verboten, außer aus medizinischen oder Sicherheitsgründen (Art. 5 Abs. 1 Buchst. f).");
+  if(f.includes("learn")&&r.tier==="high")why.push("Lernen nach der Freigabe: Änderungen vorab in der technischen Dokumentation festlegen, sonst braucht jede wesentliche Änderung eine neue Konformitätsbewertung (Art. 43 Abs. 4).");
+  if(r.tier!=="high"&&f.length===0&&a.who)r.tier=r.tier==="low"?"low":r.tier;
+  if(r.tier==="low"&&(f.includes("chat")||f.includes("gen")||f.includes("emo"))){r.tier="mid";r.tag="Transparenzpflichten";}
+  r.why=why; r.cls=(a.reg==="mdr"?mdrClass(a):a.ivd)||null;
+  return r;
+}
+
+/* ---------- obligations ---------- */
+const OB = [
+ {art:"Art. 4",who:"all",when:"all",t:"KI-Kompetenz",d:"Maßnahmen ergreifen, um die KI-Kompetenz des Personals und weiterer Personen zu fördern, die das System in Ihrem Auftrag betreiben oder nutzen.",mdr:"Schulungsnachweise nach ISO 13485 Abschnitt 6.2",add:"Rollenbasierter KI-Schulungsplan mit Teilnahmenachweisen; keine Einzelprüfung erforderlich."},
+ {art:"Art. 50 Abs. 1",who:"provider",flag:"chat",t:"KI-Interaktion offenlegen",d:"System so gestalten, dass Personen wissen, dass sie mit einer KI interagieren.",mdr:"Kennzeichnung und Gebrauchsanweisung, MDR Anhang I Abschnitt 23",add:"Hinweis in Oberfläche und Gebrauchsanweisung; Usability-Prüfung, dass Nutzer ihn wahrnehmen."},
+ {art:"Art. 50 Abs. 2",who:"provider",flag:"gen",t:"Generierte Inhalte kennzeichnen",d:"Maschinenlesbare Kennzeichnung KI-generierter Texte, Bilder, Audio- oder Videoinhalte.",mdr:"Software-Designdokumentation (IEC 62304)",add:"Wasserzeichen- oder Metadatenstandard, Verifikationstest."},
+ {art:"Art. 50 Abs. 3",who:"deployer",flag:"emo",t:"Betroffene informieren",d:"Personen informieren, wenn Emotionserkennung oder biometrische Kategorisierung bei ihnen eingesetzt wird.",mdr:"Nicht abgedeckt",add:"Information für Patienten und Personal; Eintrag im DSGVO-Verarbeitungsverzeichnis."},
+ {art:"Art. 9",who:"provider",high:true,t:"Risikomanagementsystem",d:"Kontinuierliches Risikomanagement über den Lebenszyklus, einschließlich vorhersehbarer Fehlanwendung und Risiken für Grundrechte.",mdr:"Risikomanagementakte nach ISO 14971; MDR Anhang I Abschnitt 3",add:"KI-Gefährdungen: Bias, Daten-Drift, Automatisierungsbias, Fehlanwendung, Auswirkungen auf Grundrechte. In dieselbe Akte integrieren."},
+ {art:"Art. 10",who:"provider",high:true,t:"Daten und Daten-Governance",d:"Trainings-, Validierungs- und Testdaten müssen relevant und repräsentativ sein und auf Bias geprüft werden.",mdr:"Klinische Bewertung (Anhang XIV); Leistungsbewertung bei IVD",add:"Datenblatt je Datensatz: Herkunft, Demografie, Annotationsprozess, Bias-Analyse, Aufteilungsstrategie."},
+ {art:"Art. 11 · Anhang IV",who:"provider",high:true,t:"Technische Dokumentation",d:"Inhalte nach Anhang IV, die in einer gemeinsamen technischen Dokumentation mit der MDR-Dokumentation stehen dürfen.",mdr:"Technische Dokumentation nach MDR Anhang II und III",add:"Modellbeschreibung, Architektur, Trainingsmethode, Metriken, Cybersicherheitsmaßnahmen, Änderungsplan."},
+ {art:"Art. 12",who:"provider",high:true,t:"Aufzeichnungspflichten (Protokollierung)",d:"Automatische Protokollierung von Ereignissen über die gesamte Lebensdauer zur Rückverfolgbarkeit.",mdr:"Softwareanforderungen nach IEC 62304; MDR Anhang I Abschnitt 17",add:"Anforderungen an Protokollierung, Aufbewahrung und Zugriff für die Auswertung nach dem Inverkehrbringen."},
+ {art:"Art. 13",who:"provider",high:true,t:"Transparenz und Gebrauchsanweisung",d:"Betreiber müssen Ausgaben interpretieren können: Fähigkeiten, Grenzen, Genauigkeit, Eingabedaten.",mdr:"Gebrauchsanweisung, MDR Anhang I Abschnitt 23.4",add:"Angegebene Genauigkeitsmetriken, Zielpopulation, bekannte Grenzen, Anforderungen an Eingabedaten."},
+ {art:"Art. 14",who:"provider",high:true,t:"Menschliche Aufsicht",d:"So gestalten, dass Menschen das System verstehen, überwachen, übersteuern oder anhalten können.",mdr:"Gebrauchstauglichkeitsakte (IEC 62366-1)",add:"Aufsichtsmaßnahmen, Übersteuerungs- und Stoppfunktion, Maßnahmen gegen Automatisierungsbias, Nutzerschulung."},
+ {art:"Art. 15",who:"provider",high:true,t:"Genauigkeit, Robustheit, Cybersicherheit",d:"Angemessene und angegebene Genauigkeit; Widerstandsfähigkeit gegen Fehler und KI-spezifische Angriffe.",mdr:"MDR Anhang I Abschnitt 17.2 und 17.4; MDCG 2019-16",add:"Robustheitstests, Data Poisoning und adversariale Angriffe im Bedrohungsmodell, Genauigkeit in der Gebrauchsanweisung."},
+ {art:"Art. 17",who:"provider",high:true,t:"Qualitätsmanagementsystem",d:"QMS, das KI-spezifische Prozesse abdeckt.",mdr:"QMS nach ISO 13485; MDR Art. 10 Abs. 9",add:"Bestehende Verfahren erweitern (Datenmanagement, Änderungssteuerung für Modelle) statt eines zweiten QMS."},
+ {art:"Art. 43",who:"provider",high:true,t:"Konformitätsbewertung",d:"Bewertung im Rahmen des Verfahrens der Benannten Stelle nach MDR/IVDR.",mdr:"Ihr bestehendes Verfahren mit der Benannten Stelle",add:"Klären, ob Ihre Benannte Stelle auch für die KI-Verordnung benannt ist; Zeitplan mit ihr abstimmen."},
+ {art:"Art. 43 Abs. 4",who:"provider",high:true,flag:"learn",t:"Vorab festgelegte Änderungen",d:"Bei der Erstbewertung vorab festgelegte Änderungen gelten nicht als wesentliche Änderungen.",mdr:"Bewertung signifikanter Änderungen (MDCG 2020-3)",add:"Dokumentierter Änderungsplan für Nachtraining: Umfang, Protokoll, Akzeptanzkriterien."},
+ {art:"Art. 47–48",who:"provider",high:true,t:"Konformitätserklärung und CE-Kennzeichnung",d:"Eine EU-Konformitätserklärung für alle anwendbaren Rechtsvorschriften.",mdr:"Konformitätserklärung nach MDR Anhang IV",add:"Die KI-Verordnung in derselben Erklärung aufführen."},
+ {art:"Art. 72",who:"provider",high:true,t:"Beobachtung nach dem Inverkehrbringen",d:"Leistungsdaten über die gesamte Lebensdauer aktiv erheben und auswerten.",mdr:"PMS-Plan und PSUR nach MDR Art. 83–86",add:"Leistungs- und Drift-Überwachung, Metriken nach Untergruppen, Auslöser für Nachtraining. Kann in den PMS-Plan integriert werden."},
+ {art:"Art. 73",who:"provider",high:true,t:"Meldung schwerwiegender Vorfälle",d:"Bei Medizinprodukten deckt die MDR-Vigilanz die meisten Vorfälle ab; die KI-Verordnung ergänzt Verstöße gegen Pflichten zum Schutz der Grundrechte.",mdr:"Vigilanz nach MDR Art. 87",add:"Grundrechtsrelevante Vorfälle (z. B. diskriminierende Ergebnisse) in das Vigilanzverfahren aufnehmen."},
+ {art:"Art. 26",who:"deployer",high:true,t:"Verwendung gemäß Gebrauchsanweisung",d:"System gemäß Gebrauchsanweisung verwenden, relevante Eingabedaten sicherstellen, Betrieb überwachen.",mdr:"Beschaffung und klinische Governance der Einrichtung",add:"Lokale SOP, verantwortliche Ärztin bzw. verantwortlicher Arzt, Überwachungsroutine."},
+ {art:"Art. 26 Abs. 2",who:"deployer",high:true,t:"Menschliche Aufsicht zuweisen",d:"Aufsicht Personen mit der nötigen Kompetenz, Ausbildung und Befugnis übertragen.",mdr:"—",add:"Benannte Aufsichtsrollen und Schulungsnachweise."},
+ {art:"Art. 26 Abs. 5–6",who:"deployer",high:true,t:"Überwachung und Protokolle",d:"Risiken und Vorfälle an den Anbieter melden; automatisch erzeugte Protokolle mindestens sechs Monate aufbewahren.",mdr:"Vorfallmeldung an den Hersteller",add:"Aufbewahrungseinstellung für Protokolle und Eskalationsweg."},
+ {art:"Art. 26 Abs. 7",who:"deployer",high:true,t:"Beschäftigte informieren",d:"Arbeitnehmervertretungen und betroffene Beschäftigte vor dem Einsatz eines Hochrisiko-Systems am Arbeitsplatz informieren.",mdr:"—",add:"Information des Betriebsrats bzw. Personalrats."},
+ {art:"Art. 27",who:"deployer",high:true,route:"annex3",t:"Grundrechte-Folgenabschätzung",d:"Erforderlich für öffentliche Stellen und private Anbieter öffentlicher Dienste, die Systeme nach Anhang III einsetzen.",mdr:"—",add:"Folgenabschätzung vor der ersten Verwendung; Mitteilung an die Marktüberwachungsbehörde."}
+];
+
+const TL = [
+ {d:"2024-08-01",w:"KI-Verordnung tritt in Kraft"},
+ {d:"2025-02-02",w:"Verbote und KI-Kompetenz (Art. 4) gelten",k:"all"},
+ {d:"2025-08-02",w:"Regeln für KI-Modelle mit allgemeinem Verwendungszweck gelten"},
+ {d:"2026-08-02",w:"Transparenz (Art. 50), Durchsetzung und Sanktionen gelten",k:"t"},
+ {d:"2027-12-02",w:"Hochrisiko: Verwendungen nach Anhang III (inkl. Notfall-Triage)",k:"annex3"},
+ {d:"2028-08-02",w:"Hochrisiko: KI in Medizinprodukten und IVD (Anhang I)",k:"annex1"}
+];
+
+/* ---------- state ---------- */
+let A = {};
+function load(){
+  try{ const h=decodeURIComponent(location.hash.slice(1)); if(h){ h.split("&").forEach(p=>{const [k,v]=p.split("="); if(k&&v) A[k]= k==="flags"? v.split(",").filter(Boolean): v;}); } }catch(e){}
+}
+function save(){
+  const s=Object.entries(A).filter(([k,v])=>v&&(!Array.isArray(v)||v.length)).map(([k,v])=>k+"="+(Array.isArray(v)?v.join(","):v)).join("&");
+  history.replaceState(null,"",s?"#"+s:location.pathname);
+}
+function prune(){ // drop answers to hidden questions
+  let changed=true;
+  while(changed){changed=false; for(const q of Q){ if(q.show&&!q.show(A)&&A[q.id]!==undefined){delete A[q.id];changed=true;} }}
+}
+
+/* ---------- render ---------- */
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function renderQuestions(){
+  const box=$("#questions"); let n=0; let html="";
+  for(const q of Q){
+    const vis=!q.show||q.show(A);
+    if(vis)n++;
+    html+=`<div class="q" data-q="${q.id}" ${vis?"":"hidden"}><div class="qhead"><span class="qnum">${vis?String(n).padStart(2,"0"):""}</span><h2>${esc(q.title)}</h2></div>`;
+    if(q.hint)html+=`<p class="hint">${esc(q.hint)}</p>`;
+    html+=`<div class="opts">`;
+    for(const [v,t,d] of q.opts){
+      const checked = q.multi ? (A[q.id]||[]).includes(v) : A[q.id]===v;
+      html+=`<label class="opt"><input type="${q.multi?"checkbox":"radio"}" name="${q.id}" value="${v}" ${checked?"checked":""}><span><span class="t">${esc(t)}</span>${d?`<span class="d">${esc(d)}</span>`:""}</span></label>`;
+    }
+    html+=`</div>`;
+    if((q.id==="r11b"||q.id==="r11c")&&A[q.id]){const c=mdrClass(A); if(c)html+=`<div class="inline-note">Regel 11 ergibt <b>${CLASS_LABEL[c]}</b>. Bitte mit der Zweckbestimmung abgleichen.</div>`;}
+    html+=`</div>`;
+  }
+  box.innerHTML=html;
+}
+function fmtDate(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("de-DE",{day:"numeric",month:"short",year:"numeric"});}
+function daysUntil(s){return Math.ceil((new Date(s+"T00:00:00")-new Date())/86400000);}
+function renderResult(){
+  const r=assess(A), box=$("#result");
+  if(!r){box.innerHTML=`<div class="empty">Beginnen Sie mit Frage 1. Die Bewertung aktualisiert sich mit jeder Antwort.</div>`;return r;}
+  if(r.pending){box.innerHTML=`<div class="empty">Geben Sie Produktverordnung und Klasse an, um die Bewertung abzuschließen.</div>`;return null;}
+  const cls={high:"high",mid:"mid",low:"low",na:"na"}[r.tier];
+  let h=`<div class="verdict"><span class="tag ${cls}">${esc(r.tag)}</span><h3>${esc(r.title)}</h3>${r.text?`<p>${esc(r.text)}</p>`:""}</div>`;
+  if(r.pendingAnn3)h+=`<p class="why" style="padding-left:20px">Eine weitere Frage entscheidet, ob Anhang III greift.</p>`;
+  h+=`<ul class="why">${r.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+  if(r.date){const dd=daysUntil(r.date);h+=`<div class="deadline"><div class="l">Hochrisiko-Pflichten gelten ab</div><div><div class="v">${fmtDate(r.date)}</div><div class="c">${dd>0?"in "+dd+" Tagen":"in Kraft"}</div></div></div>`;}
+  h+=`<div class="actions"><button class="primary" id="copy">Checkliste kopieren</button><button id="share">Link kopieren</button><button id="print">Drucken / PDF</button></div>`;
+  box.innerHTML=h;
+  $("#copy").onclick=copyMd; $("#share").onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast("Link kopiert: Er enthält nur Ihre Antworten."));};
+  $("#print").onclick=()=>window.print();
+  return r;
+}
+function renderTimeline(r){
+  const today=new Date().toISOString().slice(0,10);
+  $("#tl").innerHTML=TL.map(t=>{
+    const past=t.d<=today, hit=r&&((r.route===t.k)||(t.k==="all")||(t.k==="t"&&r.tier==="mid"));
+    return `<div class="tl-item ${past?"past":""} ${hit?"hit":""}"><div class="dot"></div><div class="date">${fmtDate(t.d)}</div><div class="what">${esc(t.w)}</div><div class="st">${past?"In Kraft":"Kommt"}</div></div>`;
+  }).join("");
+}
+let CHECKED={};
+try{CHECKED=JSON.parse(localStorage.getItem("aian-checked-de")||"{}");}catch(e){}
+function obligations(r){
+  if(!r||r.tier==="na")return [];
+  const who=A.who||"provider", f=A.flags||[], high=r.tier==="high";
+  return OB.filter(o=>{
+    if(o.who!=="all"&&!(who==="both"||who===o.who))return false;
+    if(o.high&&!high)return false;
+    if(o.route&&o.route!==r.route)return false;
+    if(o.flag&&!f.includes(o.flag))return false;
+    return true;
+  });
+}
+function renderChecklist(r){
+  const list=obligations(r), sec=$("#check-sec");
+  if(!list.length||!A.who){sec.hidden=true;return;}
+  sec.hidden=false;
+  const whoTxt={provider:"Anbieter",deployer:"Betreiber",both:"Anbieter und Betreiber"}[A.who];
+  $("#check-sub").textContent=`${list.length} Pflichten für ${whoTxt}${r.tier==="high"?" eines Hochrisiko-KI-Systems":""}. Haken Sie erledigte Punkte ab. Der Fortschritt wird nur in diesem Browser gespeichert.`;
+  $("#checklist").innerHTML=list.map(o=>{const k=o.art+o.t, c=!!CHECKED[k];
+    return `<tr class="${c?"done":""}"><td class="chk"><input type="checkbox" data-k="${esc(k)}" ${c?"checked":""} aria-label="Erledigt: ${esc(o.t)}"></td><td class="art">${esc(o.art)}</td><td><div class="ttl">${esc(o.t)}</div><div class="sm">${esc(o.d)}</div>${o.who!=="all"?`<span class="pill">${o.who==="provider"?"Anbieter":"Betreiber"}</span>`:""}</td><td class="sm">${esc(o.mdr)}</td><td class="sm">${esc(o.add)}</td></tr>`;}).join("");
+  const done=list.filter(o=>CHECKED[o.art+o.t]).length;
+  $("#progress").textContent=`${done} von ${list.length} erledigt`;
+  sec.querySelectorAll("input[data-k]").forEach(i=>i.onchange=()=>{CHECKED[i.dataset.k]=i.checked; try{localStorage.setItem("aian-checked-de",JSON.stringify(CHECKED));}catch(e){} renderChecklist(r);});
+}
+function copyMd(){
+  const r=assess(A); const list=obligations(r);
+  let md=`# Bewertung nach KI-Verordnung\n\n**Ergebnis:** ${r.title} (${r.tag})\n`;
+  if(r.cls)md+=`**Produktklasse:** ${CLASS_LABEL[r.cls]}\n`;
+  if(r.date)md+=`**Hochrisiko-Pflichten gelten ab:** ${fmtDate(r.date)}\n`;
+  md+=`\n## Begründung\n${r.why.map(w=>"- "+w).join("\n")}\n\n## Pflichten\n`;
+  md+=list.map(o=>`- [${CHECKED[o.art+o.t]?"x":" "}] **${o.art} ${o.t}**: ${o.d} _MDR-Akte:_ ${o.mdr}. _Ergänzen:_ ${o.add}`).join("\n");
+  md+=`\n\n_Erstellt mit dem MedTech AI Act Navigator (${location.href.split("#")[0]}), Stand 4. Dezember 2026. Keine Rechtsberatung._\n`;
+  navigator.clipboard.writeText(md).then(()=>toast("Checkliste als Markdown kopiert."));
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400);}
+function renderAll(){prune();save();renderQuestions();const r=renderResult();renderTimeline(r);renderChecklist(r);}
+
+$("#questions").addEventListener("change",e=>{
+  const i=e.target; if(!i.name)return; const q=Q.find(x=>x.id===i.name);
+  if(q.multi){const s=new Set(A[q.id]||[]); i.checked?s.add(i.value):s.delete(i.value); A[q.id]=[...s];}
+  else A[q.id]=i.value;
+  const y=window.scrollY; renderAll(); window.scrollTo(0,y);
+});
+$("#reset").onclick=()=>{A={};renderAll();window.scrollTo({top:0,behavior:"smooth"});};
+load(); renderAll();
+</script>
+</body>
+</html>
