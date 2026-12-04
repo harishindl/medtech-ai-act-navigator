@@ -3,10 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedTech AI Act Navigator — MDR/IVDR × EU AI Act</title>
-<meta name="description" content="Free, browser-only tool: find out whether your AI-enabled medical device is high-risk under the EU AI Act, which obligations apply, by when, and how they map onto your existing MDR/IVDR documentation.">
+<title>EU AI Act for Medical Devices: Is Your AI High-Risk? | MedTech AI Act Navigator</title>
+<meta name="description" content="Free tool for MDR and IVDR manufacturers: check whether your AI is high-risk under the EU AI Act, see the 2 August 2028 deadline, and get a checklist mapped to your MDR technical file. Runs in your browser.">
+<link rel="canonical" href="https://harishindl.github.io/medtech-ai-act-navigator/">
+<meta name="author" content="Harish Thotli">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b5c56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%230b5c56%27/%3E%3Ctext%20x=%2732%27%20y=%2744%27%20font-family=%27Georgia,serif%27%20font-size=%2738%27%20font-weight=%27700%27%20fill=%27white%27%20text-anchor=%27middle%27%3EN%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harish Thotli – open-source tools">
 <meta property="og:title" content="MedTech AI Act Navigator">
-<meta property="og:description" content="Is your medical AI high-risk under the EU AI Act? Classification, deadlines and an MDR-mapped checklist in two minutes. Runs in your browser, nothing uploaded.">
+<meta property="og:description" content="Is your medical AI high-risk under the EU AI Act? Classification, deadlines and an MDR-mapped checklist in two minutes.">
+<meta property="og:url" content="https://harishindl.github.io/medtech-ai-act-navigator/">
+<meta property="og:image" content="https://harishindl.github.io/medtech-ai-act-navigator/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MedTech AI Act Navigator">
+<meta name="twitter:description" content="Is your medical AI high-risk under the EU AI Act? Classification, deadlines and an MDR-mapped checklist in two minutes.">
+<meta name="twitter:image" content="https://harishindl.github.io/medtech-ai-act-navigator/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MedTech AI Act Navigator", "url": "https://harishindl.github.io/medtech-ai-act-navigator/", "description": "Free tool for MDR and IVDR manufacturers: check whether your AI is high-risk under the EU AI Act, see the 2 August 2028 deadline, and get a checklist mapped to your MDR technical file. Runs in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/harishindl/medtech-ai-act-navigator", "author": {"@type": "Person", "name": "Harish Thotli", "url": "https://harishindl.github.io/", "sameAs": ["https://github.com/harishindl", "https://www.linkedin.com/in/harishthotli"]}, "image": "https://harishindl.github.io/medtech-ai-act-navigator/og.png", "dateModified": "2026-12-04"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is AI in a medical device high-risk under the EU AI Act?", "acceptedAnswer": {"@type": "Answer", "text": "It is high-risk under Article 6(1) when two conditions are both met: the AI system is itself a medical device or a safety component of one, and the device needs a third-party conformity assessment by a notified body under the MDR or IVDR. In practice that covers MDR classes IIa, IIb and III, class I devices that are sterile, have a measuring function or are reusable surgical instruments, and IVDR classes B, C, D and sterile class A. Self-certified class I devices and in-house devices are not high-risk through this route."}}, {"@type": "Question", "name": "When do the AI Act obligations apply to medical devices?", "acceptedAnswer": {"@type": "Answer", "text": "The Digital Omnibus on AI, Regulation (EU) 2026/1744, moved the date for high-risk AI in products covered by Annex I, which includes medical devices and IVDs, from 2 August 2027 to 2 August 2028. Stand-alone high-risk uses listed in Annex III, such as emergency triage, apply from 2 December 2027. AI literacy and the prohibitions have applied since 2 February 2025, and the transparency duties of Article 50 since 2 August 2026."}}, {"@type": "Question", "name": "Does the AI Act change the MDR risk class of my device?", "acceptedAnswer": {"@type": "Answer", "text": "No. Being high-risk under the AI Act does not move a device into a higher MDR or IVDR class. The AI Act adds requirements on top of the MDR or IVDR, such as data governance, logging, human oversight and accuracy declarations."}}, {"@type": "Question", "name": "Do I need a second technical file or a second notified body?", "acceptedAnswer": {"@type": "Answer", "text": "No. For AI in medical devices, conformity with the AI Act is assessed within the existing MDR or IVDR notified-body procedure, and the AI Act documentation can be part of the same technical documentation, with a single EU declaration of conformity. Your notified body must be designated for the AI Act as well, so check that with them early."}}, {"@type": "Question", "name": "What if our AI model keeps learning after release?", "acceptedAnswer": {"@type": "Answer", "text": "Changes that were pre-determined and documented at the initial conformity assessment are not substantial modifications (Article 43(4)). Anything outside that plan needs a new assessment. A documented change control plan for retraining, with scope, protocol and acceptance criteria, is therefore worth writing early."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool encodes Article 6 of the AI Act and the MDCG 2025-6 / AIB 2025-1 guidance as of December 2026. Borderline questions, such as whether software qualifies as a medical device or is a safety component, need a regulatory specialist and your notified body."}}]}]}</script>
 <style>
 :root{
   --paper:#f6f5f0; --card:#ffffff; --ink:#17171b; --muted:#5e5e68; --faint:#8a8a93;
@@ -119,6 +135,17 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
   .panel,.tblwrap{border-color:#999}
   #questions{display:none}
 }
+
+.faq-sec{border-top:1px solid var(--rule);padding:40px 0 10px}
+.faq-sec h2{font:600 28px/1.15 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+.faq-sec details{border-top:1px solid var(--rule);padding:0}
+.faq-sec details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-sec summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font:600 17px/1.35 var(--serif);position:relative}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 22px var(--sans);color:var(--muted)}
+.faq-sec details[open] summary::after{content:"–"}
+.faq-sec details p{margin:0 0 18px;color:var(--muted);max-width:76ch}
+.star-cta{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 </style>
 </head>
 <body>
@@ -163,6 +190,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
   </table></div>
 </section>
 
+<section class="faq-sec" id="faq"><h2>Questions</h2><details><summary>Is AI in a medical device high-risk under the EU AI Act?</summary><p>It is high-risk under Article 6(1) when two conditions are both met: the AI system is itself a medical device or a safety component of one, and the device needs a third-party conformity assessment by a notified body under the MDR or IVDR. In practice that covers MDR classes IIa, IIb and III, class I devices that are sterile, have a measuring function or are reusable surgical instruments, and IVDR classes B, C, D and sterile class A. Self-certified class I devices and in-house devices are not high-risk through this route.</p></details><details><summary>When do the AI Act obligations apply to medical devices?</summary><p>The Digital Omnibus on AI, Regulation (EU) 2026/1744, moved the date for high-risk AI in products covered by Annex I, which includes medical devices and IVDs, from 2 August 2027 to 2 August 2028. Stand-alone high-risk uses listed in Annex III, such as emergency triage, apply from 2 December 2027. AI literacy and the prohibitions have applied since 2 February 2025, and the transparency duties of Article 50 since 2 August 2026.</p></details><details><summary>Does the AI Act change the MDR risk class of my device?</summary><p>No. Being high-risk under the AI Act does not move a device into a higher MDR or IVDR class. The AI Act adds requirements on top of the MDR or IVDR, such as data governance, logging, human oversight and accuracy declarations.</p></details><details><summary>Do I need a second technical file or a second notified body?</summary><p>No. For AI in medical devices, conformity with the AI Act is assessed within the existing MDR or IVDR notified-body procedure, and the AI Act documentation can be part of the same technical documentation, with a single EU declaration of conformity. Your notified body must be designated for the AI Act as well, so check that with them early.</p></details><details><summary>What if our AI model keeps learning after release?</summary><p>Changes that were pre-determined and documented at the initial conformity assessment are not substantial modifications (Article 43(4)). Anything outside that plan needs a new assessment. A documented change control plan for retraining, with scope, protocol and acceptance criteria, is therefore worth writing early.</p></details><details><summary>Is this legal advice?</summary><p>No. The tool encodes Article 6 of the AI Act and the MDCG 2025-6 / AIB 2025-1 guidance as of December 2026. Borderline questions, such as whether software qualifies as a medical device or is a safety component, need a regulatory specialist and your notified body.</p></details></section>
 <footer>
   <div class="cols">
     <div>
@@ -176,9 +204,10 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
     </div>
     <div class="noprint">
       <p>Built by <a href="https://www.linkedin.com/in/harishthotli">Harish Thotli</a>, project manager in MedTech regulated development.</p>
-      <p><a href="https://github.com/harishindl/medtech-ai-act-navigator">Source on GitHub</a> · MIT licence · Corrections welcome as issues.</p>
+      <p><a href="https://github.com/harishindl/medtech-ai-act-navigator">Source on GitHub</a> · <a class="star-cta" href="https://github.com/harishindl/medtech-ai-act-navigator">★ Star it on GitHub</a> if it saved you time — it helps others find it. · MIT licence · Corrections welcome as issues.</p>
     </div>
   </div>
+<p class="more-tools">More free tools: <a href="https://harishindl.github.io/trace-matrix/">Trace</a> · <a href="https://harishindl.github.io/ai-register/">AI Register</a> · <a href="https://harishindl.github.io/ai-use-case-canvas/">AI Use Case Canvas</a> · <a href="https://harishindl.github.io/pm-pocket-kit/">PM Pocket Kit</a> · <a href="https://harishindl.github.io/">All tools</a></p>
 </footer>
 </div>
 <div class="toast" id="toast"></div>
