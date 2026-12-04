@@ -1,6 +1,6 @@
 # MedTech AI Act Navigator
 
-**Live tool: https://harishindl.github.io/medtech-ai-act-navigator/**
+**Live tool: https://harishindl.github.io/medtech-ai-act-navigator/** · **Deutsch: https://harishindl.github.io/medtech-ai-act-navigator/de/**
 
 AI in a medical device now sits under two regulations at once: the MDR or IVDR, and the EU AI Act. This page answers the questions most teams start with:
 
